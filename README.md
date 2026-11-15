@@ -27,7 +27,7 @@ src/
 ├── pages/             home, /articulos, /articulos/[slug], /estilo, 404, rss.xml, og/*.png
 └── styles/            tokens.css (custom properties) y global.css
 public/
-└── cv.pdf             ← agregalo vos (sin teléfono): los botones de descarga aparecen solos
+└── Julieta-Ansola-Data-AI-Specialist.pdf  ← CV (sin teléfono); el nombre se define en src/data/perfil.ts
 ```
 
 ## Escribir un artículo nuevo

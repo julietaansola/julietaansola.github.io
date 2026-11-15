@@ -2,7 +2,8 @@
 export const perfil = {
   linkedin: 'https://linkedin.com/in/julieta-ansola',
   email: 'julietaansolaberreaute@gmail.com',
-  cv: '/cv.pdf',
+  /** Archivo en public/; también es el nombre con el que se descarga. */
+  cv: '/Julieta-Ansola-Data-AI-Specialist.pdf',
   resumen:
     'Más de seis años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA.',
   certificaciones: [
