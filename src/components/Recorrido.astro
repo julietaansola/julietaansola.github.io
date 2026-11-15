@@ -1,4 +1,8 @@
 ---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
 import { recorrido } from '../data/recorrido';
@@ -12,7 +16,7 @@ const esPendiente = (s: string) => s.includes('[PENDIENTE');
 <section id="recorrido" class="section" aria-labelledby="recorrido-titulo">
   <div class="wrap">
     <div class="section-head">
-      <NumeroSeccion n={1} />
+      <NumeroSeccion n={n} />
       <h2 id="recorrido-titulo">{t('recorrido.titulo')}</h2>
     </div>
     <p class="section-intro">{t('recorrido.intro')}</p>

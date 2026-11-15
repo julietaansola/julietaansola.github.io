@@ -1,0 +1,294 @@
+---
+/**
+ * Mapa de conocimientos: los roles en el centro (de 2018 a hoy) y los temas
+ * arriba y abajo, cada uno ubicado cerca de los roles donde lo usé.
+ * El layout se calcula en el build; en el navegador solo se resaltan conexiones.
+ */
+import NumeroSeccion from './NumeroSeccion.astro';
+import { recorrido } from '../data/recorrido';
+import { areas, temas, conexiones, rolesCortos } from '../data/mapa';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { textoSobre, type Color } from '../lib/colores';
+
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
+const t = useTranslations(getIdioma(Astro.url));
+
+// ---- Geometría ----
+const W = 1160;
+const H = 640;
+const ROL_W = 168;
+const ROL_H = 66;
+const ROL_Y = H / 2 - ROL_H / 2;
+const CHIP_H = 34;
+const filas = [
+  { y: 196, lado: 'arriba', costo: 0 },
+  { y: 136, lado: 'arriba', costo: 18 },
+  { y: 76, lado: 'arriba', costo: 36 },
+  { y: 16, lado: 'arriba', costo: 54 },
+  { y: H - 196 - CHIP_H, lado: 'abajo', costo: 0 },
+  { y: H - 136 - CHIP_H, lado: 'abajo', costo: 18 },
+  { y: H - 76 - CHIP_H, lado: 'abajo', costo: 36 },
+  { y: H - 16 - CHIP_H, lado: 'abajo', costo: 54 },
+] as const;
+
+const colorArea = Object.fromEntries(areas.map((a) => [a.id, a.color])) as Record<string, Color>;
+
+// Roles en orden cronológico, de izquierda a derecha
+const roles = [...recorrido].reverse().map((r, i, arr) => {
+  const x = 40 + ROL_W / 2 + (i * (W - 80 - ROL_W)) / (arr.length - 1);
+  return { ...r, x, corto: rolesCortos[r.clave] ?? { nombre: r.titulo, anio: '' } };
+});
+const xRol = Object.fromEntries(roles.map((r) => [r.clave, r.x]));
+
+// Temas: x ideal = promedio de los roles conectados; se ubican en la fila
+// que menos los desplaza, sin superponerse.
+const anchoChip = (s: string) => Math.round(s.length * 7.4 + 30);
+const ideales = temas
+  .map((tm) => {
+    const rs = Object.entries(conexiones).filter(([, ids]) => ids.includes(tm.id)).map(([c]) => c);
+    const ideal = rs.reduce((acc, c) => acc + xRol[c], 0) / Math.max(rs.length, 1);
+    return { ...tm, roles: rs, ideal, w: anchoChip(tm.nombre) };
+  })
+  .filter((tm) => tm.roles.length > 0)
+  .sort((a, b) => a.ideal - b.ideal);
+
+const finDeFila = filas.map(() => 0);
+const chips = ideales.map((tm) => {
+  let mejor = { fila: 0, x: 0, costo: Infinity };
+  filas.forEach((f, i) => {
+    let x = Math.max(tm.ideal - tm.w / 2, finDeFila[i] + 10, 6);
+    if (x + tm.w > W - 6) x = W - 6 - tm.w;
+    if (x < finDeFila[i] + 10) return; // no entra en esta fila
+    const costo = Math.abs(x + tm.w / 2 - tm.ideal) + f.costo;
+    if (costo < mejor.costo) mejor = { fila: i, x, costo };
+  });
+  finDeFila[mejor.fila] = mejor.x + tm.w;
+  const f = filas[mejor.fila];
+  return { ...tm, x: mejor.x, y: f.y, lado: f.lado, cx: mejor.x + tm.w / 2 };
+});
+
+const aristas = chips.flatMap((c) =>
+  c.roles.map((clave) => {
+    const x1 = xRol[clave];
+    const y1 = c.lado === 'arriba' ? ROL_Y : ROL_Y + ROL_H;
+    const x2 = c.cx;
+    const y2 = c.lado === 'arriba' ? c.y + CHIP_H : c.y;
+    const my = (y1 + y2) / 2;
+    return {
+      rol: clave,
+      tema: c.id,
+      color: colorArea[c.area],
+      d: `M${x1.toFixed(1)} ${y1} C${x1.toFixed(1)} ${my}, ${x2.toFixed(1)} ${my}, ${x2.toFixed(1)} ${y2}`,
+    };
+  }),
+);
+---
+
+<section id="mapa" class="section mapa" aria-labelledby="mapa-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={n} />
+      <h2 id="mapa-titulo">{t('mapa.titulo')}</h2>
+    </div>
+    <p class="section-intro">{t('mapa.intro')}</p>
+
+    <ul role="list" class="leyenda">
+      {areas.map((a) => (
+        <li><span class="leyenda__color" style={`background: var(--${a.color})`}></span>{a.nombre}</li>
+      ))}
+    </ul>
+
+    <div class="lienzo pieza pieza--radio-card pieza--sombra-card">
+      <p class="desliza" aria-hidden="true">{t('mapa.desliza')}</p>
+      <div class="scroll">
+        <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t('mapa.label')} class="svg">
+          <g class="aristas" aria-hidden="true">
+            {aristas.map((a) => (
+              <path d={a.d} data-rol={a.rol} data-tema={a.tema} style={`--c: var(--${a.color})`} />
+            ))}
+          </g>
+
+          <line class="eje" x1="20" x2={W - 20} y1={H / 2} y2={H / 2} aria-hidden="true" />
+
+          {chips.map((c) => (
+            <g
+              class="nodo tema"
+              data-tema={c.id}
+              data-roles={c.roles.join(' ')}
+              tabindex="0"
+              aria-label={`${c.nombre}: ${c.roles.map((r) => rolesCortos[r]?.nombre).join(', ')}`}
+            >
+              <rect x={c.x} y={c.y} width={c.w} height={CHIP_H} rx="8" style={`fill: var(--${colorArea[c.area]})`} />
+              <text x={c.cx} y={c.y + CHIP_H / 2 + 4.5} text-anchor="middle" style={`fill: ${textoSobre[colorArea[c.area]]}`}>
+                {c.nombre}
+              </text>
+            </g>
+          ))}
+
+          {roles.map((r) => (
+            <g
+              class="nodo rol"
+              data-rol={r.clave}
+              data-temas={(conexiones[r.clave] ?? []).join(' ')}
+              tabindex="0"
+              aria-label={`${r.titulo}, ${r.empresa}, ${r.periodo}`}
+            >
+              <rect class="rol__sombra" x={r.x - ROL_W / 2 + 5} y={ROL_Y + 5} width={ROL_W} height={ROL_H} rx="12" />
+              <rect x={r.x - ROL_W / 2} y={ROL_Y} width={ROL_W} height={ROL_H} rx="12" style={`fill: var(--${r.color})`} />
+              <text class="rol__anio" x={r.x} y={ROL_Y + 25} text-anchor="middle" style={`fill: ${textoSobre[r.color]}`}>
+                {r.corto.anio}
+              </text>
+              <text class="rol__nombre" x={r.x} y={ROL_Y + 47} text-anchor="middle" style={`fill: ${textoSobre[r.color]}`}>
+                {r.corto.nombre}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+
+    <details class="lista">
+      <summary>{t('mapa.lista')}</summary>
+      <dl>
+        {roles.map((r) => (
+          <div>
+            <dt>{r.titulo} · {r.empresa} <span>({r.periodo})</span></dt>
+            <dd>{(conexiones[r.clave] ?? []).map((id) => temas.find((x) => x.id === id)?.nombre).join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  </div>
+</section>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.mapa .svg');
+  if (svg) {
+    const limpiar = () => {
+      svg.classList.remove('is-filtrando');
+      svg.querySelectorAll('.on').forEach((el) => el.classList.remove('on'));
+    };
+    const resaltar = (nodo: SVGGElement) => {
+      limpiar();
+      svg.classList.add('is-filtrando');
+      nodo.classList.add('on');
+      const rol = nodo.dataset.rol;
+      const tema = nodo.dataset.tema;
+      if (rol) {
+        svg.querySelectorAll<SVGElement>(`.aristas path[data-rol="${rol}"]`).forEach((p) => p.classList.add('on'));
+        (nodo.dataset.temas ?? '').split(' ').forEach((id) => svg.querySelector(`.tema[data-tema="${id}"]`)?.classList.add('on'));
+      } else if (tema) {
+        svg.querySelectorAll<SVGElement>(`.aristas path[data-tema="${tema}"]`).forEach((p) => p.classList.add('on'));
+        (nodo.dataset.roles ?? '').split(' ').forEach((c) => svg.querySelector(`.rol[data-rol="${c}"]`)?.classList.add('on'));
+      }
+    };
+    svg.querySelectorAll<SVGGElement>('.nodo').forEach((nodo) => {
+      nodo.addEventListener('pointerenter', () => resaltar(nodo));
+      nodo.addEventListener('focus', () => resaltar(nodo));
+      nodo.addEventListener('pointerleave', limpiar);
+      nodo.addEventListener('blur', limpiar);
+    });
+  }
+</script>
+
+<style>
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .leyenda li { display: flex; align-items: center; gap: 0.5rem; }
+  .leyenda__color {
+    width: 22px;
+    height: 16px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+  }
+  .lienzo {
+    background:
+      radial-gradient(circle at 1px 1px, var(--line) 1.2px, transparent 0) 0 0 / 24px 24px,
+      var(--paper);
+    overflow: hidden;
+  }
+  .scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .svg {
+    width: 100%;
+    min-width: 900px;
+    height: auto;
+    padding: 1rem;
+    overflow: visible;
+  }
+  .desliza {
+    display: none;
+    padding: 0.75rem 1rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .desliza { display: block; }
+  }
+
+  .eje {
+    stroke: var(--line);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .aristas path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 1.75;
+    opacity: 0.32;
+    transition: opacity var(--dur) var(--ease), stroke-width var(--dur) var(--ease);
+  }
+  .nodo { cursor: default; outline: none; }
+  .nodo rect {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .nodo text {
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .rol__sombra { fill: var(--ink); }
+  .rol .rol__anio { font-family: var(--font-text); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .rol .rol__nombre { font-family: var(--font-title); font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+  .tema rect { filter: drop-shadow(2px 2px 0 var(--ink)); }
+
+  /* Resaltado */
+  .svg.is-filtrando .aristas path { opacity: 0.06; }
+  .svg.is-filtrando .aristas path.on { opacity: 1; stroke-width: 3; }
+  .svg.is-filtrando .nodo:not(.on) { opacity: 0.3; }
+  .nodo:focus-visible rect:last-of-type,
+  .nodo:focus-visible > rect:not(.rol__sombra) {
+    stroke: var(--accent);
+    stroke-width: 4;
+  }
+
+  .lista { margin-top: 1.5rem; }
+  .lista summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .lista dl { display: grid; gap: 1rem; margin: 1rem 0 0; }
+  .lista dt { font-weight: 700; }
+  .lista dt span { font-weight: 500; color: var(--muted); }
+  .lista dd { margin: 0.2rem 0 0; color: var(--muted); }
+</style>

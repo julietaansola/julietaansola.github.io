@@ -37,6 +37,13 @@ export const ui = {
     'recorrido.intro': 'De full stack a plataformas de datos e IA, del más reciente al primero.',
     'recorrido.hoy': 'hoy',
 
+    'mapa.titulo': 'Mapa de conocimientos',
+    'mapa.intro':
+      'Cómo se fue armando lo que sé: cada rol sumó piezas nuevas y reforzó otras. Pasá el mouse o navegá con el teclado por un rol o un tema para ver sus conexiones.',
+    'mapa.label': 'Mapa que conecta cada rol con los conocimientos que usé y aprendí',
+    'mapa.lista': 'Ver el mapa como lista',
+    'mapa.desliza': 'Deslizá para ver el mapa completo →',
+
     'proyectos.titulo': 'Proyectos',
     'proyectos.intro':
       'Lo que construí y cómo lo decidí. Sin nombres de empresas ni cifras internas: el foco está en las decisiones.',
@@ -62,9 +69,6 @@ export const ui = {
 
     'fuera.titulo': 'Fuera del teclado',
     'fuera.favorito': 'Set favorito',
-    'fuera.armando': 'Ahora estoy armando',
-    'fuera.fotoAlt': 'Julieta Ansola',
-    'fuera.fotoPendiente': 'Acá va una foto mía',
 
     'contacto.titulo': '¿Armando una plataforma de datos o de IA? Hablemos.',
     'contacto.bajada':
@@ -81,7 +85,6 @@ export const ui = {
     'articulo.etiquetas': 'Etiquetas',
     'articulo.siguiente': 'Siguiente artículo',
     'articulo.borrador': 'Borrador: no se publica',
-    'articulo.publicado': 'Publicado el',
 
     'articulos.titulo': 'Artículos',
     'articulos.descripcion':

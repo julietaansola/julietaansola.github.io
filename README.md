@@ -21,14 +21,13 @@ La página `/estilo` muestra los tokens y componentes del sistema de diseño (no
 src/
 ├── components/        Pieza, Boton, Etiqueta, Tarjeta (sistema de diseño) + secciones de la home
 ├── content/articulos/ artículos en Markdown
-├── data/              recorrido.ts, charlas.ts, perfil.ts (contenido como datos)
+├── data/              recorrido.ts, charlas.ts, perfil.ts, mapa.ts (contenido como datos)
 ├── i18n/ui.ts         textos de interfaz (es por defecto, en preparado)
 ├── layouts/           Base.astro
 ├── pages/             home, /articulos, /articulos/[slug], /estilo, 404, rss.xml, og/*.png
 └── styles/            tokens.css (custom properties) y global.css
 public/
-├── cv.pdf             ← agregalo vos
-└── img/julieta.jpg    ← tu foto (aparece sola cuando existe)
+└── cv.pdf             ← agregalo vos (sin teléfono): los botones de descarga aparecen solos
 ```
 
 ## Escribir un artículo nuevo
@@ -42,7 +41,7 @@ title: 'Título'
 description: 'Bajada de una o dos líneas (también se usa en SEO y RSS).'
 category: 'Platform engineering'
 readingTime: 6            # minutos
-date: 2026-11-15
+order: 11                 # orden de aparición (menor = primero); los artículos no llevan fecha
 draft: true               # true = no se publica; en `npm run dev` sí se ve
 color: accent             # accent | signal | red | green | ink | paper
 ficha:                    # opcional: los 4 datos del encabezado
@@ -63,6 +62,7 @@ La imagen Open Graph de cada artículo se genera sola en el build (`/og/<slug>.p
 - `src/data/recorrido.ts`: roles, del más nuevo al más viejo.
 - `src/data/charlas.ts`: `destacada: true` las muestra como tarjeta grande. El video se abre en un modal con youtube-nocookie y el iframe se carga recién al hacer clic.
 - `src/data/perfil.ts`: perfil, certificaciones, temas, contacto y "Fuera del teclado".
+- `src/data/mapa.ts`: áreas, temas y qué temas se conectan con cada rol en el mapa de conocimientos. La ubicación de cada tema se calcula sola en el build.
 
 Buscá `[PENDIENTE` en el repo para ver lo que falta completar (`grep -rn "PENDIENTE" src`).
 

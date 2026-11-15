@@ -13,7 +13,6 @@ export async function GET(context: APIContext) {
     items: articulos.map((a) => ({
       title: a.data.title,
       description: a.data.description,
-      pubDate: a.data.date,
       categories: [a.data.category, ...a.data.tags],
       link: `/articulos/${a.id}/`,
     })),

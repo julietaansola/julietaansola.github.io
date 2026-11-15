@@ -1,4 +1,8 @@
 ---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
 import Pieza from './Pieza.astro';
@@ -6,6 +10,7 @@ import Boton from './Boton.astro';
 import { perfil } from '../data/perfil';
 import { getIdioma, useTranslations } from '../i18n/ui';
 import { url } from '../lib/url';
+import { cvDisponible } from '../lib/cv';
 
 const t = useTranslations(getIdioma(Astro.url));
 const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
@@ -14,7 +19,7 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
 <section id="cv" class="section" aria-labelledby="cv-titulo">
   <div class="wrap">
     <div class="section-head">
-      <NumeroSeccion n={4} />
+      <NumeroSeccion n={n} />
       <h2 id="cv-titulo">{t('cv.titulo')}</h2>
     </div>
 
@@ -22,7 +27,7 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
       <Pieza class="cv__perfil" color="signal">
         <h3>{t('cv.perfil')}</h3>
         <p>{perfil.resumen}</p>
-        <Boton href={url(perfil.cv)} download tamano="lg">↓ {t('cv.descargar')}</Boton>
+        {cvDisponible && <Boton href={url(perfil.cv)} download tamano="lg">↓ {t('cv.descargar')}</Boton>}
       </Pieza>
 
       <div class="cv__col">

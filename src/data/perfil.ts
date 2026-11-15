@@ -3,7 +3,6 @@ export const perfil = {
   linkedin: 'https://linkedin.com/in/julieta-ansola',
   email: 'julietaansolaberreaute@gmail.com',
   cv: '/cv.pdf',
-  foto: '/img/julieta.jpg',
   resumen:
     'Más de seis años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA.',
   certificaciones: [
@@ -26,8 +25,8 @@ export const perfil = {
   ],
   fueraDelTeclado: {
     titular: 'Soy fanática de LEGO.',
-    anecdota: '[PENDIENTE: anécdota]',
-    setFavorito: '[PENDIENTE: set favorito]',
-    setArmando: '[PENDIENTE: set que estoy armando]',
+    anecdota:
+      'Armar es mi forma de desconectar: seguir un manual paso a paso, ver cómo cada pieza encuentra su lugar y terminar con algo que antes eran bolsitas sueltas. Se parece bastante a construir plataformas, pero sin alertas a las tres de la mañana.',
+    setFavorito: 'Toda la serie Botanicals y Star Wars',
   },
 };

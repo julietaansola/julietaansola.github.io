@@ -1,4 +1,8 @@
 ---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import TarjetaArticulo from './TarjetaArticulo.astro';
 import Boton from './Boton.astro';
@@ -13,7 +17,7 @@ const articulos = await getArticulos();
 <section id="proyectos" class="section proyectos" aria-labelledby="proyectos-titulo">
   <div class="wrap">
     <div class="section-head">
-      <NumeroSeccion n={2} />
+      <NumeroSeccion n={n} />
       <h2 id="proyectos-titulo">{t('proyectos.titulo')}</h2>
     </div>
     <p class="section-intro">{t('proyectos.intro')}</p>

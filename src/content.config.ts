@@ -10,7 +10,8 @@ const articulos = defineCollection({
     description: z.string(),
     category: z.string(),
     readingTime: z.number().int().positive(),
-    date: z.coerce.date(),
+    /** Orden de aparición (menor = primero). Los artículos no llevan fecha. */
+    order: z.number().int(),
     draft: z.boolean().default(false),
     color: z.enum(COLORES).default('accent'),
     ficha: z

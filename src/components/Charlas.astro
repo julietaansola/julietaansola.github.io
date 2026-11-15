@@ -1,4 +1,8 @@
 ---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
 import { charlas } from '../data/charlas';
@@ -17,7 +21,7 @@ const yt = (v?: string) => (v ? youtubeId(v) : null);
 <section id="charlas" class="section charlas on-dark" aria-labelledby="charlas-titulo">
   <div class="wrap">
     <div class="section-head">
-      <NumeroSeccion n={3} />
+      <NumeroSeccion n={n} />
       <h2 id="charlas-titulo">{t('charlas.titulo')}</h2>
     </div>
     <p class="section-intro">{t('charlas.intro')}</p>

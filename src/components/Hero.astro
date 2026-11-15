@@ -5,6 +5,7 @@ import TorreBloques from './TorreBloques.astro';
 import { getIdioma, useTranslations } from '../i18n/ui';
 import { perfil } from '../data/perfil';
 import { url } from '../lib/url';
+import { cvDisponible } from '../lib/cv';
 
 const t = useTranslations(getIdioma(Astro.url));
 ---
@@ -20,7 +21,7 @@ const t = useTranslations(getIdioma(Astro.url));
       <div class="hero__acciones">
         <Boton href="#proyectos" tamano="lg">{t('hero.verProyectos')}</Boton>
         <Boton href="#charlas" variante="contorno" tamano="lg">{t('hero.verCharlas')}</Boton>
-        <Boton href={url(perfil.cv)} variante="contorno" tamano="lg" download>{t('hero.descargarCV')}</Boton>
+        {cvDisponible && <Boton href={url(perfil.cv)} variante="contorno" tamano="lg" download>{t('hero.descargarCV')}</Boton>}
       </div>
     </div>
     <div class="hero__torre">

@@ -3,7 +3,7 @@ title: 'Un Internal Developer Platform para datos e IA'
 description: 'Cómo diseñé un portal de autoservicio donde la infraestructura se pide con un formulario, se despliega por pull request y, cuando algo falla, lo dice.'
 category: 'Platform engineering'
 readingTime: 6
-date: 2026-11-15
+order: 1
 draft: false
 color: accent
 ficha:
@@ -62,4 +62,4 @@ Me costó aceptarlo porque se ve "peor" en un tablero: aparecen pedidos en rojo.
 - Los permisos se piensan por alcance, no por organigrama.
 - Fallar a la vista es mejor que reintentar a ciegas.
 
-El impacto en tiempos de entrega todavía lo estoy midiendo: [PENDIENTE: tiempo de aprovisionamiento antes y después].
+El resultado que más me importa: pedir infraestructura pasó de llevar días a llevar minutos.

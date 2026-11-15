@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   const articulos = await getArticulos();
   return articulos.map((articulo, i) => ({
     params: { slug: articulo.id },
-    // "Siguiente" = el próximo en la lista (más viejo); el último vuelve al primero.
+    // "Siguiente" = el próximo en la lista; el último vuelve al primero.
     props: { articulo, siguiente: articulos.length > 1 ? articulos[(i + 1) % articulos.length] : undefined },
   }));
 }
@@ -26,7 +26,6 @@ const { articulo, siguiente } = Astro.props;
 const { data } = articulo;
 const { Content } = await render(articulo);
 const t = useTranslations('es');
-const fecha = data.date.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const ficha = data.ficha
   ? [
       [t('articulo.rol'), data.ficha.rol],
@@ -45,7 +44,6 @@ const ficha = data.ficha
         <div class="meta">
           <Etiqueta variante="pieza" color={data.color}>{data.category}</Etiqueta>
           <Etiqueta>{`${data.readingTime} ${t('proyectos.minutos')}`}</Etiqueta>
-          <Etiqueta><time datetime={data.date.toISOString()}>{fecha}</time></Etiqueta>
           {data.draft && <Etiqueta variante="pieza" color="red">{t('articulo.borrador')}</Etiqueta>}
         </div>
         <h1>{data.title}</h1>

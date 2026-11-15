@@ -1,2 +1,0 @@
-Poné acá tu foto como julieta.jpg (ideal 1200x1500, < 300 KB).
-La sección "Fuera del teclado" la muestra sola cuando el archivo existe.

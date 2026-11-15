@@ -1,6 +1,8 @@
 import type { Color } from '../lib/colores';
 
 export interface Rol {
+  /** Identificador estable (lo usa el mapa de conocimientos). */
+  clave: string;
   periodo: string;
   titulo: string;
   empresa: string;
@@ -14,14 +16,20 @@ export interface Rol {
 export const recorrido: Rol[] = [
   {
     periodo: 'Nov 2026 — hoy',
+    clave: 'tapi-data-ia',
     titulo: 'Data and AI Specialist',
     empresa: 'Tapi',
     color: 'signal',
     actual: true,
-    puntos: ['[PENDIENTE: descripción del rol]'],
+    puntos: [
+      'Vuelvo a Tapi para trabajar en el área de datos e innovación con IA.',
+      'Exploración y llevada a producción de casos de uso con IA generativa y agentes.',
+      'Base de datos confiable y gobernada para que esas iniciativas escalen.',
+    ],
   },
   {
     periodo: 'May 2026 — Nov 2026',
+    clave: 'itti-lead',
     titulo: 'Data Platform Tech Lead',
     empresa: 'itti',
     color: 'accent',
@@ -34,6 +42,7 @@ export const recorrido: Rol[] = [
   },
   {
     periodo: 'May 2024 — May 2026',
+    clave: 'itti-senior',
     titulo: 'Senior Platform Engineer, Data & AI Platforms',
     empresa: 'itti',
     color: 'red',
@@ -48,6 +57,7 @@ export const recorrido: Rol[] = [
   },
   {
     periodo: 'Sep 2022 — Jun 2024',
+    clave: 'aws-sa',
     titulo: 'Solutions Architect, Cloud & Data Platforms',
     empresa: 'Amazon Web Services',
     color: 'green',
@@ -60,6 +70,7 @@ export const recorrido: Rol[] = [
   },
   {
     periodo: 'Abr 2021 — Sep 2022',
+    clave: 'tapi-devops',
     titulo: 'DevOps Engineer',
     empresa: 'Tapi',
     color: 'ink',
@@ -70,6 +81,7 @@ export const recorrido: Rol[] = [
   },
   {
     periodo: '2018 — 2021',
+    clave: 'fullstack',
     titulo: 'Full Stack Engineer',
     empresa: 'Cooperativa Obrera / Saber Beber',
     color: 'signal',
