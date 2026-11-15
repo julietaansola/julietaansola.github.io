@@ -1,18 +1,135 @@
 /**
- * Textos de interfaz. Español es el idioma por defecto; para sumar inglés,
- * completá `en` y creá las páginas en src/pages/en/ (ver README).
+ * Textos de interfaz y rutas por idioma.
+ * Inglés es el idioma por defecto (sin prefijo, en /); español vive en /es/.
  */
-export const idiomas = { es: 'Español', en: 'English' } as const;
-export const idiomaPorDefecto = 'es';
+export const idiomas = { en: 'English', es: 'Español' } as const;
+export const idiomaPorDefecto = 'en';
 export type Idioma = keyof typeof idiomas;
+export const listaIdiomas = Object.keys(idiomas) as Idioma[];
+
+/** Texto traducido en los dos idiomas. */
+export type Tx = Record<Idioma, string>;
+export const tx = (v: Tx | string, lang: Idioma) => (typeof v === 'string' ? v : v[lang]);
+
+/** Código de idioma para <html lang> y Open Graph. */
+export const locale: Record<Idioma, { html: string; og: string }> = {
+  en: { html: 'en', og: 'en_US' },
+  es: { html: 'es-AR', og: 'es_AR' },
+};
+
+/** Rutas base por idioma. */
+export const rutas = {
+  home: { en: '/', es: '/es/' },
+  articulos: { en: '/articles/', es: '/es/articulos/' },
+  rss: { en: '/rss.xml', es: '/es/rss.xml' },
+} satisfies Record<string, Record<Idioma, string>>;
+
+export const rutaArticulo = (lang: Idioma, slug: string) => `${rutas.articulos[lang]}${slug}/`;
 
 export const ui = {
+  en: {
+    'site.nombre': 'Julieta Ansola',
+    'site.nombreCompleto': 'Julieta Ansola Berreaute',
+    'site.descripcion':
+      'Julieta Ansola Berreaute, Data and AI Specialist in Buenos Aires. Data and AI platforms: streaming, Kubernetes, MLOps and GenAI in production.',
+    'site.saltar': 'Skip to content',
+    'site.idioma': 'Language',
+    'site.cambiarIdioma': 'Leer en español',
+
+    'nav.label': 'Main',
+    'nav.menu': 'Menu',
+    'nav.recorrido': 'Journey',
+    'nav.proyectos': 'Projects',
+    'nav.charlas': 'Talks',
+    'nav.cv': 'CV',
+    'nav.sobreMi': 'About me',
+    'nav.contacto': 'Contact',
+
+    'hero.etiqueta': 'Data & AI platforms · Buenos Aires',
+    'hero.titulo': 'I build the platforms that take data and AI',
+    'hero.tituloAcento': 'to production.',
+    'hero.bajada':
+      'I design and lead data and artificial intelligence platforms: streaming, Kubernetes, MLOps and GenAI with observability, cost and evaluation from day one. Here I write about what I learned building them.',
+    'hero.verProyectos': 'See projects',
+    'hero.verCharlas': 'See talks',
+    'hero.descargarCV': 'Download CV',
+    'hero.torre': 'Tower of blocks with the areas I work in',
+
+    'recorrido.titulo': 'Journey',
+    'recorrido.intro': 'From full stack to data and AI platforms, from the most recent role to the first.',
+    'recorrido.hoy': 'now',
+
+    'mapa.titulo': 'Knowledge map',
+    'mapa.intro':
+      'How what I know came together: each role added new pieces and reinforced others. Hover or tab through a role or a topic to see its connections.',
+    'mapa.label': 'Map connecting each role with the knowledge I used and learned',
+    'mapa.lista': 'View the map as a list',
+    'mapa.desliza': 'Swipe to see the full map →',
+
+    'proyectos.titulo': 'Projects',
+    'proyectos.intro':
+      'What I built and how I decided. No company names or internal figures: the focus is on the decisions.',
+    'proyectos.leer': 'Read the article',
+    'proyectos.minutos': 'min read',
+    'proyectos.verTodos': 'See all articles',
+    'proyectos.vacio': 'The first articles will be here soon.',
+
+    'charlas.titulo': 'Talks',
+    'charlas.intro': 'Conferences, interviews and meetups where I shared what I have been building.',
+    'charlas.destacadas': 'Featured',
+    'charlas.mas': 'More talks and interviews',
+    'charlas.ver': 'Watch video',
+    'charlas.sinVideo': 'No video published',
+    'charlas.cerrar': 'Close video',
+    'charlas.modal': 'Talk video',
+
+    'cv.titulo': 'CV',
+    'cv.perfil': 'Profile',
+    'cv.certificaciones': 'Certifications',
+    'cv.temas': 'Topics',
+    'cv.descargar': 'Download PDF',
+
+    'fuera.titulo': 'Away from the keyboard',
+    'fuera.favorito': 'Favorite sets',
+
+    'contacto.titulo': 'Building a data or AI platform? Let’s talk.',
+    'contacto.bajada':
+      'If you are designing a platform, want me to give a talk or just want to compare notes, write to me.',
+    'contacto.linkedin': 'Message me on LinkedIn',
+    'contacto.email': 'Send me an email',
+
+    'articulo.volver': 'Back to projects',
+    'articulo.ficha': 'Project card',
+    'articulo.rol': 'My role',
+    'articulo.contexto': 'Context',
+    'articulo.usuarios': 'Users',
+    'articulo.piezas': 'Pieces',
+    'articulo.etiquetas': 'Tags',
+    'articulo.siguiente': 'Next article',
+    'articulo.borrador': 'Draft: not published',
+
+    'articulos.titulo': 'Articles',
+    'articulos.descripcion':
+      'Articles about data and AI platforms: platform engineering, streaming, MLOps, GenAI, agents, observability and FinOps.',
+    'articulos.uno': 'article',
+    'articulos.varios': 'articles',
+
+    'footer.hecho': 'Built with blocks, Astro and plenty of coffee.',
+    'footer.rss': 'RSS',
+    'footer.arriba': 'Back to top',
+
+    '404.titulo': 'This piece is not in the box.',
+    '404.bajada': 'The page you are looking for does not exist or has moved.',
+    '404.volver': 'Back to home',
+  },
   es: {
     'site.nombre': 'Julieta Ansola',
     'site.nombreCompleto': 'Julieta Ansola Berreaute',
     'site.descripcion':
       'Julieta Ansola Berreaute, Data and AI Specialist en Buenos Aires. Plataformas de datos e IA: streaming, Kubernetes, MLOps y GenAI en producción.',
     'site.saltar': 'Saltar al contenido',
+    'site.idioma': 'Idioma',
+    'site.cambiarIdioma': 'Read in English',
 
     'nav.label': 'Principal',
     'nav.menu': 'Menú',
@@ -68,7 +185,7 @@ export const ui = {
     'cv.descargar': 'Descargar PDF',
 
     'fuera.titulo': 'Fuera del teclado',
-    'fuera.favorito': 'Set favorito',
+    'fuera.favorito': 'Sets favoritos',
 
     'contacto.titulo': '¿Armando una plataforma de datos o de IA? Hablemos.',
     'contacto.bajada':
@@ -89,6 +206,8 @@ export const ui = {
     'articulos.titulo': 'Artículos',
     'articulos.descripcion':
       'Artículos sobre plataformas de datos e IA: platform engineering, streaming, MLOps, GenAI, agentes, observabilidad y FinOps.',
+    'articulos.uno': 'artículo',
+    'articulos.varios': 'artículos',
 
     'footer.hecho': 'Hecho con bloques, Astro y mucho café.',
     'footer.rss': 'RSS',
@@ -98,23 +217,18 @@ export const ui = {
     '404.bajada': 'La página que buscás no existe o cambió de lugar.',
     '404.volver': 'Volver al inicio',
   },
-  en: {
-    // Completar al sumar inglés. Las claves faltantes caen al español.
-    'site.saltar': 'Skip to content',
-    'nav.menu': 'Menu',
-  },
-} as const;
+} as const satisfies Record<Idioma, Record<string, string>>;
 
-type Clave = keyof (typeof ui)[typeof idiomaPorDefecto];
+export type Clave = keyof (typeof ui)['en'];
 
 export function getIdioma(url: URL): Idioma {
-  const [, primero] = url.pathname.split('/');
-  return primero in idiomas ? (primero as Idioma) : idiomaPorDefecto;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const [, primero] = url.pathname.slice(base.length).split('/');
+  return primero === 'es' ? 'es' : idiomaPorDefecto;
 }
 
 export function useTranslations(lang: Idioma = idiomaPorDefecto) {
   return function t(clave: Clave): string {
-    const dic = ui[lang] as Partial<Record<Clave, string>>;
-    return dic[clave] ?? ui[idiomaPorDefecto][clave];
+    return ui[lang][clave] ?? ui[idiomaPorDefecto][clave];
   };
 }

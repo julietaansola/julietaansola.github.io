@@ -1,22 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import Boton from '../components/Boton.astro';
-import { useTranslations } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 import { url } from '../lib/url';
 
-const t = useTranslations('es');
+// GitHub Pages sirve un único 404.html: va en inglés con la alternativa en español.
+const en = ui.en;
+const es = ui.es;
 ---
 
-<Base title="404" description={t('404.bajada')} noindex>
+<Base title="404" description={en['404.bajada']} noindex>
   <div class="wrap error">
     <div class="piezas" aria-hidden="true">
       <span style="--bg: var(--accent); --r: -8deg">4</span>
       <span style="--bg: var(--signal); --fg: var(--ink); --r: 4deg">0</span>
       <span style="--bg: var(--red); --r: -3deg">4</span>
     </div>
-    <h1>{t('404.titulo')}</h1>
-    <p>{t('404.bajada')}</p>
-    <Boton href={url('/')} tamano="lg">← {t('404.volver')}</Boton>
+    <h1>{en['404.titulo']}</h1>
+    <p>{en['404.bajada']}</p>
+    <p lang="es-AR" class="es">{es['404.titulo']} {es['404.bajada']}</p>
+    <div class="acciones">
+      <Boton href={url('/')} tamano="lg">← {en['404.volver']}</Boton>
+      <Boton href={url('/es/')} variante="contorno" tamano="lg" lang="es-AR">{es['404.volver']}</Boton>
+    </div>
   </div>
 </Base>
 
@@ -44,4 +50,6 @@ const t = useTranslations('es');
   }
   h1 { font-size: var(--fs-h2); }
   p { font-size: var(--fs-lead); color: var(--muted); }
+  .es { font-size: 1rem; }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 </style>

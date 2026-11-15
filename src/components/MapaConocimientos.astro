@@ -7,14 +7,15 @@
 import NumeroSeccion from './NumeroSeccion.astro';
 import { recorrido } from '../data/recorrido';
 import { areas, temas, conexiones, rolesCortos } from '../data/mapa';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, tx } from '../i18n/ui';
 import { textoSobre, type Color } from '../lib/colores';
 
 interface Props {
   n: number;
 }
 const { n } = Astro.props;
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 
 // ---- Geometría ----
 const W = 1160;
@@ -50,7 +51,8 @@ const ideales = temas
   .map((tm) => {
     const rs = Object.entries(conexiones).filter(([, ids]) => ids.includes(tm.id)).map(([c]) => c);
     const ideal = rs.reduce((acc, c) => acc + xRol[c], 0) / Math.max(rs.length, 1);
-    return { ...tm, roles: rs, ideal, w: anchoChip(tm.nombre) };
+    const nombre = tx(tm.nombre, lang);
+    return { ...tm, nombre, roles: rs, ideal, w: anchoChip(nombre) };
   })
   .filter((tm) => tm.roles.length > 0)
   .sort((a, b) => a.ideal - b.ideal);
@@ -97,7 +99,7 @@ const aristas = chips.flatMap((c) =>
 
     <ul role="list" class="leyenda">
       {areas.map((a) => (
-        <li><span class="leyenda__color" style={`background: var(--${a.color})`}></span>{a.nombre}</li>
+        <li><span class="leyenda__color" style={`background: var(--${a.color})`}></span>{tx(a.nombre, lang)}</li>
       ))}
     </ul>
 
@@ -134,12 +136,12 @@ const aristas = chips.flatMap((c) =>
               data-rol={r.clave}
               data-temas={(conexiones[r.clave] ?? []).join(' ')}
               tabindex="0"
-              aria-label={`${r.titulo}, ${r.empresa}, ${r.periodo}`}
+              aria-label={`${r.titulo}, ${r.empresa}, ${tx(r.periodo, lang)}`}
             >
               <rect class="rol__sombra" x={r.x - ROL_W / 2 + 5} y={ROL_Y + 5} width={ROL_W} height={ROL_H} rx="12" />
               <rect x={r.x - ROL_W / 2} y={ROL_Y} width={ROL_W} height={ROL_H} rx="12" style={`fill: var(--${r.color})`} />
               <text class="rol__anio" x={r.x} y={ROL_Y + 25} text-anchor="middle" style={`fill: ${textoSobre[r.color]}`}>
-                {r.corto.anio}
+                {tx(r.corto.anio, lang)}
               </text>
               <text class="rol__nombre" x={r.x} y={ROL_Y + 47} text-anchor="middle" style={`fill: ${textoSobre[r.color]}`}>
                 {r.corto.nombre}
@@ -155,8 +157,8 @@ const aristas = chips.flatMap((c) =>
       <dl>
         {roles.map((r) => (
           <div>
-            <dt>{r.titulo} · {r.empresa} <span>({r.periodo})</span></dt>
-            <dd>{(conexiones[r.clave] ?? []).map((id) => temas.find((x) => x.id === id)?.nombre).join(' · ')}</dd>
+            <dt>{r.titulo} · {r.empresa} <span>({tx(r.periodo, lang)})</span></dt>
+            <dd>{(conexiones[r.clave] ?? []).map((id) => tx(temas.find((x) => x.id === id)?.nombre ?? '', lang)).join(' · ')}</dd>
           </div>
         ))}
       </dl>

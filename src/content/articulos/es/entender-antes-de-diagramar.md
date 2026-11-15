@@ -3,6 +3,7 @@ title: 'Entender antes de diagramar'
 description: 'Lo que aprendí como Solutions Architect: la mejor arquitectura empieza por entender qué necesita el cliente, no por elegir servicios.'
 category: 'Arquitectura'
 readingTime: 5
+key: entender-antes-de-diagramar
 order: 2
 draft: false
 color: green

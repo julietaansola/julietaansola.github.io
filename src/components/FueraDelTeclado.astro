@@ -3,13 +3,14 @@ import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
 import Pieza from './Pieza.astro';
 import { perfil } from '../data/perfil';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, tx } from '../i18n/ui';
 
 interface Props {
   n: number;
 }
 const { n } = Astro.props;
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 const f = perfil.fueraDelTeclado;
 ---
 
@@ -22,11 +23,11 @@ const f = perfil.fueraDelTeclado;
 
     <div class="fuera__grid">
       <div class="fuera__texto">
-        <p class="titular">{f.titular}</p>
-        <p class="anecdota">{f.anecdota}</p>
+        <p class="titular">{tx(f.titular, lang)}</p>
+        <p class="anecdota">{tx(f.anecdota, lang)}</p>
         <Pieza class="set" color="green" sombra="btn" radio="btn">
           <Etiqueta as="p">{t('fuera.favorito')}</Etiqueta>
-          <p class="set__nombre">{f.setFavorito}</p>
+          <p class="set__nombre">{tx(f.setFavorito, lang)}</p>
         </Pieza>
       </div>
 

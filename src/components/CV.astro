@@ -8,11 +8,12 @@ import Etiqueta from './Etiqueta.astro';
 import Pieza from './Pieza.astro';
 import Boton from './Boton.astro';
 import { perfil } from '../data/perfil';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, tx } from '../i18n/ui';
 import { url } from '../lib/url';
 import { cvDisponible, cvNombreArchivo } from '../lib/cv';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
 ---
 
@@ -26,7 +27,7 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
     <div class="cv">
       <Pieza class="cv__perfil" color="signal">
         <h3>{t('cv.perfil')}</h3>
-        <p>{perfil.resumen}</p>
+        <p>{tx(perfil.resumen, lang)}</p>
         {cvDisponible && <Boton href={url(perfil.cv)} download={cvNombreArchivo} tamano="lg">↓ {t('cv.descargar')}</Boton>}
       </Pieza>
 
@@ -42,7 +43,7 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
         <div>
           <h3>{t('cv.temas')}</h3>
           <ul role="list" class="temas">
-            {perfil.temas.map((tema) => <Etiqueta as="li" variante="pieza">{tema}</Etiqueta>)}
+            {perfil.temas.map((tema) => <Etiqueta as="li" variante="pieza">{tx(tema, lang)}</Etiqueta>)}
           </ul>
         </div>
       </div>

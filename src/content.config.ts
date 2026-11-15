@@ -4,8 +4,10 @@ import { z } from 'astro/zod';
 import { COLORES } from './lib/colores';
 
 const articulos = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/articulos' }),
+  loader: glob({ pattern: '{en,es}/*.md', base: './src/content/articulos' }),
   schema: z.object({
+    /** Une las versiones de un mismo artículo en distintos idiomas. */
+    key: z.string(),
     title: z.string(),
     description: z.string(),
     category: z.string(),

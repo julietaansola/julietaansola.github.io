@@ -10,12 +10,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/estilo') && !page.includes('/404'),
-      i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es-AR' } },
     }),
   ],
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
     routing: { prefixDefaultLocale: false },
   },
 });

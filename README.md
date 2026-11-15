@@ -20,11 +20,12 @@ La página `/estilo` muestra los tokens y componentes del sistema de diseño (no
 ```
 src/
 ├── components/        Pieza, Boton, Etiqueta, Tarjeta (sistema de diseño) + secciones de la home
-├── content/articulos/ artículos en Markdown
+├── content/articulos/ artículos en Markdown (en/ y es/)
+├── views/             vistas compartidas por las páginas de cada idioma
 ├── data/              recorrido.ts, charlas.ts, perfil.ts, mapa.ts (contenido como datos)
-├── i18n/ui.ts         textos de interfaz (es por defecto, en preparado)
+├── i18n/ui.ts         textos de interfaz y rutas (en por defecto, es en /es/)
 ├── layouts/           Base.astro
-├── pages/             home, /articulos, /articulos/[slug], /estilo, 404, rss.xml, og/*.png
+├── pages/             /, /articles, /es, /es/articulos, /estilo, 404, rss.xml, og/<idioma>/*.png
 └── styles/            tokens.css (custom properties) y global.css
 public/
 └── Julieta-Ansola-Data-AI-Specialist.pdf  ← CV (sin teléfono); el nombre se define en src/data/perfil.ts
@@ -32,11 +33,12 @@ public/
 
 ## Escribir un artículo nuevo
 
-1. Creá `src/content/articulos/mi-articulo.md` (el nombre del archivo es la URL: `/articulos/mi-articulo/`).
+1. Creá `src/content/articulos/en/my-article.md` (URL: `/articles/my-article/`) y, si querés la versión en español, `src/content/articulos/es/mi-articulo.md` (URL: `/es/articulos/mi-articulo/`). Las dos llevan el mismo `key`.
 2. Frontmatter:
 
 ```yaml
 ---
+key: mi-articulo          # igual en las dos versiones (en y es)
 title: 'Título'
 description: 'Bajada de una o dos líneas (también se usa en SEO y RSS).'
 category: 'Platform engineering'
@@ -55,7 +57,7 @@ tags: ['Kubernetes', 'MLOps']
 
 3. Escribí en Markdown. Para publicar, cambiá `draft` a `false` y hacé push.
 
-La imagen Open Graph de cada artículo se genera sola en el build (`/og/<slug>.png`).
+La imagen Open Graph de cada artículo se genera sola en el build (`/og/<idioma>/<slug>.png`).
 
 ## Editar recorrido, charlas y CV
 
@@ -66,13 +68,13 @@ La imagen Open Graph de cada artículo se genera sola en el build (`/og/<slug>.p
 
 Buscá `[PENDIENTE` en el repo para ver lo que falta completar (`grep -rn "PENDIENTE" src`).
 
-## Sumar inglés
+## Idiomas
 
-La i18n de Astro ya está configurada (`es` por defecto sin prefijo, `en` en `/en/`):
+El sitio está en **inglés por defecto** (`/`, `/articles/…`) y en **español** bajo `/es/` (`/es/articulos/…`). El botón EN/ES del header lleva a la misma página en el otro idioma.
 
-1. Completá las claves de `en` en `src/i18n/ui.ts` (las que falten caen al español).
-2. Creá las páginas en `src/pages/en/` reutilizando los mismos componentes; detectan el idioma por la URL.
-3. Para contenido traducido, sumá un campo `lang` a la colección o una carpeta `articulos/en/`.
+- Textos de interfaz: `src/i18n/ui.ts` (diccionarios `en` y `es`).
+- Datos (`src/data/*.ts`): los textos traducibles son objetos `{ en: '…', es: '…' }`.
+- Artículos: `src/content/articulos/en/` y `src/content/articulos/es/`. Las dos versiones de un mismo artículo comparten el campo `key`; así el sitio sabe a cuál traducción enlazar. Si un artículo existe solo en un idioma, aparece solo en ese idioma.
 
 ## Deploy
 

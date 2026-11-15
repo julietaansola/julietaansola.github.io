@@ -1,31 +1,33 @@
 ---
+/** Vista de un artículo, compartida por /articles/[slug] y /es/articulos/[slug]. */
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Etiqueta from '../../components/Etiqueta.astro';
-import Boton from '../../components/Boton.astro';
-import Tarjeta from '../../components/Tarjeta.astro';
-import { getArticulos, type Articulo } from '../../lib/articulos';
-import { useTranslations } from '../../i18n/ui';
-import { url } from '../../lib/url';
-
-export async function getStaticPaths() {
-  const articulos = await getArticulos();
-  return articulos.map((articulo, i) => ({
-    params: { slug: articulo.id },
-    // "Siguiente" = el próximo en la lista; el último vuelve al primero.
-    props: { articulo, siguiente: articulos.length > 1 ? articulos[(i + 1) % articulos.length] : undefined },
-  }));
-}
+import Base from '../layouts/Base.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Boton from '../components/Boton.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import { slugDe, type Articulo } from '../lib/articulos';
+import { useTranslations, rutas, rutaArticulo, type Idioma } from '../i18n/ui';
+import { url } from '../lib/url';
 
 interface Props {
+  lang: Idioma;
   articulo: Articulo;
   siguiente?: Articulo;
+  traduccion?: Articulo;
 }
 
-const { articulo, siguiente } = Astro.props;
+const { lang, articulo, siguiente, traduccion } = Astro.props;
 const { data } = articulo;
 const { Content } = await render(articulo);
-const t = useTranslations('es');
+const t = useTranslations(lang);
+const otro: Idioma = lang === 'en' ? 'es' : 'en';
+const slug = slugDe(articulo);
+const proyectos = url(`${rutas.home[lang]}#proyectos`);
+const alternativas = {
+  [lang]: rutaArticulo(lang, slug),
+  ...(traduccion ? { [otro]: rutaArticulo(otro, slugDe(traduccion)) } : {}),
+};
+const hrefSiguiente = siguiente ? url(rutaArticulo(lang, slugDe(siguiente))) : '';
 const ficha = data.ficha
   ? [
       [t('articulo.rol'), data.ficha.rol],
@@ -36,11 +38,11 @@ const ficha = data.ficha
   : [];
 ---
 
-<Base title={data.title} description={data.description} ogImage={`/og/${articulo.id}.png`} type="article" noindex={data.draft}>
+<Base title={data.title} description={data.description} ogImage={`/og/${lang}/${slug}.png`} type="article" noindex={data.draft} alternativas={alternativas}>
   <article class="articulo">
     <header class="cabeza" style={`--cat: var(--${data.color})`}>
       <div class="lectura">
-        <a class="volver" href={url('/#proyectos')}>← {t('articulo.volver')}</a>
+        <a class="volver" href={proyectos}>← {t('articulo.volver')}</a>
         <div class="meta">
           <Etiqueta variante="pieza" color={data.color}>{data.category}</Etiqueta>
           <Etiqueta>{`${data.readingTime} ${t('proyectos.minutos')}`}</Etiqueta>
@@ -83,15 +85,15 @@ const ficha = data.ficha
       {siguiente && (
         <nav class="siguiente" aria-label={t('articulo.siguiente')}>
           <Etiqueta as="p">{t('articulo.siguiente')}</Etiqueta>
-          <Tarjeta href={url(`/articulos/${siguiente.id}/`)} color={siguiente.data.color} as="div">
+          <Tarjeta href={hrefSiguiente} color={siguiente.data.color} as="div">
             <Etiqueta as="p">{siguiente.data.category} · {`${siguiente.data.readingTime} ${t('proyectos.minutos')}`}</Etiqueta>
-            <p class="siguiente__titulo"><a class="tarjeta__enlace" href={url(`/articulos/${siguiente.id}/`)}>{siguiente.data.title}</a></p>
+            <p class="siguiente__titulo"><a class="tarjeta__enlace" href={hrefSiguiente}>{siguiente.data.title}</a></p>
             <span class="siguiente__cta" aria-hidden="true">{t('proyectos.leer')} →</span>
           </Tarjeta>
         </nav>
       )}
 
-      <Boton href={url('/#proyectos')} variante="contorno">← {t('articulo.volver')}</Boton>
+      <Boton href={proyectos} variante="contorno">← {t('articulo.volver')}</Boton>
     </footer>
   </article>
 </Base>

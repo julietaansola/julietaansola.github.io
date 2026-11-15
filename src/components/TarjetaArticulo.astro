@@ -1,8 +1,8 @@
 ---
 import Tarjeta from './Tarjeta.astro';
 import Etiqueta from './Etiqueta.astro';
-import type { Articulo } from '../lib/articulos';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { slugDe, type Articulo } from '../lib/articulos';
+import { getIdioma, useTranslations, rutaArticulo } from '../i18n/ui';
 import { url } from '../lib/url';
 
 interface Props {
@@ -11,15 +11,17 @@ interface Props {
 }
 const { articulo, nivel: H = 'h3' } = Astro.props;
 const { data } = articulo;
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
+const href = url(rutaArticulo(lang, slugDe(articulo)));
 ---
 
-<Tarjeta href={url(`/articulos/${articulo.id}/`)} color={data.color} as="li">
+<Tarjeta href={href} color={data.color} as="li">
   <Etiqueta as="p">
     {data.category} · {`${data.readingTime} ${t('proyectos.minutos')}`}
     {data.draft && <span class="borrador"> · {t('articulo.borrador')}</span>}
   </Etiqueta>
-  <H class="titulo"><a class="tarjeta__enlace" href={url(`/articulos/${articulo.id}/`)}>{data.title}</a></H>
+  <H class="titulo"><a class="tarjeta__enlace" href={href}>{data.title}</a></H>
   <p class="desc">{data.description}</p>
   <span class="tarjeta__cta" aria-hidden="true">{t('proyectos.leer')} →</span>
 </Tarjeta>

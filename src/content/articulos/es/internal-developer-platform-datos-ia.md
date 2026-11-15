@@ -3,6 +3,7 @@ title: 'Un Internal Developer Platform para datos e IA'
 description: 'Cómo diseñé un portal de autoservicio donde la infraestructura se pide con un formulario, se despliega por pull request y, cuando algo falla, lo dice.'
 category: 'Platform engineering'
 readingTime: 6
+key: internal-developer-platform-datos-ia
 order: 1
 draft: false
 color: accent

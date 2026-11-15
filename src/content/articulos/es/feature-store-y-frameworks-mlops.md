@@ -3,6 +3,7 @@ title: 'Feature store y frameworks para que ciencia de datos despliegue sola'
 description: 'Convención de nombres entidad-clave-frecuencia, plantillas de pipelines y endpoints, y guías que también leen los asistentes de código.'
 category: 'MLOps'
 readingTime: 5
+key: feature-store-y-frameworks-mlops
 order: 9
 draft: false
 color: accent

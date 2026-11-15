@@ -3,6 +3,7 @@ title: 'Evaluar antes de desplegar: gates de calidad para LLMs'
 description: 'Prompts versionados por ambiente, datasets de referencia, un modelo que juzga a otro y alertas por error, latencia y caída de tráfico.'
 category: 'LLMOps'
 readingTime: 6
+key: evaluar-antes-de-desplegar-llms
 order: 5
 draft: false
 color: red

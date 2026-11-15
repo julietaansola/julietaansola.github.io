@@ -1,18 +1,23 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Etiqueta from '../../components/Etiqueta.astro';
-import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
-import { getArticulos } from '../../lib/articulos';
-import { useTranslations } from '../../i18n/ui';
+/** Índice de artículos, compartido por /articles/ y /es/articulos/. */
+import Base from '../layouts/Base.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import TarjetaArticulo from '../components/TarjetaArticulo.astro';
+import { getArticulos } from '../lib/articulos';
+import { useTranslations, rutas, type Idioma } from '../i18n/ui';
 
-const t = useTranslations('es');
-const articulos = await getArticulos();
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const articulos = await getArticulos(lang);
 ---
 
-<Base title={t('articulos.titulo')} description={t('articulos.descripcion')}>
+<Base title={t('articulos.titulo')} description={t('articulos.descripcion')} alternativas={rutas.articulos}>
   <div class="wrap pagina">
     <header class="intro">
-      <Etiqueta as="p">{articulos.length} {articulos.length === 1 ? 'artículo' : 'artículos'}</Etiqueta>
+      <Etiqueta as="p">{`${articulos.length} ${articulos.length === 1 ? t('articulos.uno') : t('articulos.varios')}`}</Etiqueta>
       <h1>{t('articulos.titulo')}</h1>
       <p>{t('proyectos.intro')}</p>
     </header>

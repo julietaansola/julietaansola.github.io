@@ -4,18 +4,19 @@
  * en el DOM van en orden de apilado (primero la base) para que la
  * animación de caída siga el mismo orden.
  */
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, tx, type Tx } from '../i18n/ui';
 import { textoSobre, type Color } from '../lib/colores';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 
-const bloques: { label: string; color: Color; fila: number; col: string }[] = [
+const bloques: { label: Tx | string; color: Color; fila: number; col: string }[] = [
   { label: 'Kubernetes · Cloud', color: 'ink', fila: 4, col: '1 / 7' },
-  { label: 'Datos', color: 'green', fila: 3, col: '1 / 3' },
+  { label: { en: 'Data', es: 'Datos' }, color: 'green', fila: 3, col: '1 / 3' },
   { label: 'Streaming', color: 'signal', fila: 3, col: '3 / 5' },
-  { label: 'Calidad', color: 'accent', fila: 3, col: '5 / 7' },
+  { label: { en: 'Quality', es: 'Calidad' }, color: 'accent', fila: 3, col: '5 / 7' },
   { label: 'MLOps', color: 'accent', fila: 2, col: '2 / 4' },
-  { label: 'Agentes', color: 'red', fila: 2, col: '4 / 6' },
+  { label: { en: 'Agents', es: 'Agentes' }, color: 'red', fila: 2, col: '4 / 6' },
   { label: 'GenAI', color: 'signal', fila: 1, col: '3 / 5' },
 ];
 ---
@@ -27,7 +28,7 @@ const bloques: { label: string; color: Color; fila: number; col: string }[] = [
         class="bloque"
         style={`grid-row: ${b.fila}; grid-column: ${b.col}; --bg: var(--${b.color}); --fg: ${textoSobre[b.color]}; --i: ${i};`}
       >
-        <span>{b.label}</span>
+        <span>{tx(b.label, lang)}</span>
       </li>
     ))}
   </ul>

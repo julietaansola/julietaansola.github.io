@@ -6,8 +6,8 @@ import { readFile } from 'node:fs/promises';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
-import { getArticulos } from '../../lib/articulos';
-import { ui } from '../../i18n/ui';
+import { getArticulos, slugDe } from '../../../lib/articulos';
+import { ui, listaIdiomas } from '../../../i18n/ui';
 
 const C = {
   paper: '#FFFFFF',
@@ -27,25 +27,30 @@ interface Props {
 }
 
 export const getStaticPaths = (async () => {
-  const articulos = await getArticulos();
-  return [
-    {
-      params: { slug: 'home' },
-      props: {
-        titulo: `${ui.es['hero.titulo']} ${ui.es['hero.tituloAcento']}`,
-        etiqueta: ui.es['hero.etiqueta'],
-        color: C.accent,
-      },
-    },
-    ...articulos.map((a) => ({
-      params: { slug: a.id },
-      props: {
-        titulo: a.data.title,
-        etiqueta: `${a.data.category} · ${a.data.readingTime} min`,
-        color: C[a.data.color],
-      },
-    })),
-  ];
+  const rutas = await Promise.all(
+    listaIdiomas.map(async (lang) => {
+      const articulos = await getArticulos(lang);
+      return [
+        {
+          params: { lang, slug: 'home' },
+          props: {
+            titulo: `${ui[lang]['hero.titulo']} ${ui[lang]['hero.tituloAcento']}`,
+            etiqueta: ui[lang]['hero.etiqueta'],
+            color: C.accent,
+          },
+        },
+        ...articulos.map((a) => ({
+          params: { lang, slug: slugDe(a) },
+          props: {
+            titulo: a.data.title,
+            etiqueta: `${a.data.category} · ${a.data.readingTime} min`,
+            color: C[a.data.color],
+          },
+        })),
+      ];
+    }),
+  );
+  return rutas.flat();
 }) satisfies GetStaticPaths;
 
 const fuente = (pkg: string, archivo: string) =>
@@ -80,7 +85,7 @@ const bloque = (w: number, hgt: number, bg: string, label = ''): Nodo =>
     label,
   );
 
-export const GET: APIRoute<Props> = async ({ props }) => {
+export const GET: APIRoute<Props> = async ({ props, params }) => {
   const [rubik600, rubik700, manrope700] = await Promise.all([
     fuente('rubik', 'rubik-latin-600-normal.woff'),
     fuente('rubik', 'rubik-latin-700-normal.woff'),
@@ -187,7 +192,7 @@ export const GET: APIRoute<Props> = async ({ props }) => {
           h('div', { display: 'flex', justifyContent: 'center', paddingLeft: 100 }, [bloque(120, 80, C.signal, 'GenAI')]),
           h('div', { display: 'flex', gap: 12, paddingLeft: 50 }, [
             bloque(130, 80, C.accent, 'MLOps'),
-            bloque(130, 80, C.red, 'Agentes'),
+            bloque(130, 80, C.red, params.lang === 'es' ? 'Agentes' : 'Agents'),
           ]),
           h('div', { display: 'flex', gap: 12 }, [
             bloque(100, 80, C.green),

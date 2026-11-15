@@ -1,10 +1,11 @@
 ---
 import Monograma from './Monograma.astro';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, rutas } from '../i18n/ui';
 import { perfil } from '../data/perfil';
 import { url } from '../lib/url';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 const anio = new Date().getFullYear();
 ---
 
@@ -17,7 +18,7 @@ const anio = new Date().getFullYear();
     <ul role="list" class="footer__links">
       <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
       <li><a href={`mailto:${perfil.email}`}>Email</a></li>
-      <li><a href={url('/rss.xml')}>{t('footer.rss')}</a></li>
+      <li><a href={url(rutas.rss[lang])}>{t('footer.rss')}</a></li>
       <li><a href="#contenido">{t('footer.arriba')} ↑</a></li>
     </ul>
   </div>

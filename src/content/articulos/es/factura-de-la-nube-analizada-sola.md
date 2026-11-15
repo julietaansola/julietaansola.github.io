@@ -3,6 +3,7 @@ title: 'La factura de la nube, analizada sola todos los meses'
 description: 'Un proceso serverless mensual que baja la factura, la analiza con un LLM y publica el resumen en el canal del equipo.'
 category: 'FinOps'
 readingTime: 4
+key: factura-de-la-nube-analizada-sola
 order: 10
 draft: false
 color: signal

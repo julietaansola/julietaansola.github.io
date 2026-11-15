@@ -5,16 +5,17 @@ interface Props {
 const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
-import { charlas } from '../data/charlas';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { charlas, tiposCharla } from '../data/charlas';
+import { getIdioma, useTranslations, tx } from '../i18n/ui';
 import { youtubeId } from '../lib/url';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 const destacadas = charlas.filter((c) => c.destacada);
 const resto = charlas.filter((c) => !c.destacada);
 const pend = (s: string) => s.includes('[PENDIENTE');
 const meta = (c: (typeof charlas)[number]) =>
-  [c.tipo, c.evento, c.anio].filter(Boolean).join(' · ');
+  [tx(tiposCharla[c.tipo], lang), c.evento, c.anio].filter(Boolean).join(' · ');
 const yt = (v?: string) => (v ? youtubeId(v) : null);
 ---
 

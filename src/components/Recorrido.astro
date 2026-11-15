@@ -6,10 +6,11 @@ const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
 import Etiqueta from './Etiqueta.astro';
 import { recorrido } from '../data/recorrido';
-import { getIdioma, useTranslations } from '../i18n/ui';
+import { getIdioma, useTranslations, tx } from '../i18n/ui';
 import { textoSobre } from '../lib/colores';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 const esPendiente = (s: string) => s.includes('[PENDIENTE');
 ---
 
@@ -31,14 +32,14 @@ const esPendiente = (s: string) => s.includes('[PENDIENTE');
           </div>
           <div class="rol__cabeza">
             <Etiqueta as="p">
-              {rol.periodo}
+              {tx(rol.periodo, lang)}
               {rol.actual && <span class="rol__hoy">● {t('recorrido.hoy')}</span>}
             </Etiqueta>
             <h3>{rol.titulo}</h3>
             <p class="rol__empresa">{rol.empresa}</p>
           </div>
           <ul class="rol__detalle">
-            {rol.puntos.map((p) => (
+            {rol.puntos[lang].map((p) => (
               <li>{esPendiente(p) ? <span class="pendiente">{p}</span> : p}</li>
             ))}
           </ul>
