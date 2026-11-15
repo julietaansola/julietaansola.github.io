@@ -4,7 +4,7 @@ description: 'Convención de nombres entidad-clave-frecuencia, plantillas de pip
 category: 'MLOps'
 readingTime: 5
 order: 9
-draft: true
+draft: false
 color: accent
 ficha:
   rol: 'Diseño de frameworks y convenciones'

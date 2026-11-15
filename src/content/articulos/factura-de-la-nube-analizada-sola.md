@@ -4,7 +4,7 @@ description: 'Un proceso serverless mensual que baja la factura, la analiza con 
 category: 'FinOps'
 readingTime: 4
 order: 10
-draft: true
+draft: false
 color: signal
 ficha:
   rol: 'Diseño e implementación'

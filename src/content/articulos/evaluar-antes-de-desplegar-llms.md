@@ -4,7 +4,7 @@ description: 'Prompts versionados por ambiente, datasets de referencia, un model
 category: 'LLMOps'
 readingTime: 6
 order: 5
-draft: true
+draft: false
 color: red
 ficha:
   rol: 'Diseño del proceso de evaluación y despliegue'
