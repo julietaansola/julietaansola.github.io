@@ -57,6 +57,8 @@ tags: ['Kubernetes', 'MLOps']
 
 3. Escribí en Markdown. Para publicar, cambiá `draft` a `false` y hacé push.
 
+> Los borradores en curso viven en `borradores/`, que está en `.gitignore`: quedan solo en tu compu y no se suben a GitHub. Para publicar uno, movelo a `src/content/articulos/es/` (y su traducción a `en/`), poné `draft: false` y hacé push.
+
 La imagen Open Graph de cada artículo se genera sola en el build (`/og/<idioma>/<slug>.png`).
 
 ## Editar recorrido, charlas y CV
