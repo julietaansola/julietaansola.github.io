@@ -1,0 +1,48 @@
+---
+import NumeroSeccion from './NumeroSeccion.astro';
+import TarjetaArticulo from './TarjetaArticulo.astro';
+import Boton from './Boton.astro';
+import { getArticulos } from '../lib/articulos';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { url } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+const articulos = await getArticulos();
+---
+
+<section id="proyectos" class="section proyectos" aria-labelledby="proyectos-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={2} />
+      <h2 id="proyectos-titulo">{t('proyectos.titulo')}</h2>
+    </div>
+    <p class="section-intro">{t('proyectos.intro')}</p>
+
+    {articulos.length > 0 ? (
+      <ul role="list" class="grilla">
+        {articulos.map((a) => <TarjetaArticulo articulo={a} />)}
+      </ul>
+    ) : (
+      <p>{t('proyectos.vacio')}</p>
+    )}
+
+    <div class="mas">
+      <Boton href={url('/articulos/')} variante="contorno">{t('proyectos.verTodos')} →</Boton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proyectos {
+    background: var(--tint);
+    border-block: var(--border);
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 2rem;
+  }
+  .mas {
+    margin-top: 3rem;
+  }
+</style>

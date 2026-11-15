@@ -1,0 +1,84 @@
+---
+import Boton from './Boton.astro';
+import Etiqueta from './Etiqueta.astro';
+import TorreBloques from './TorreBloques.astro';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { perfil } from '../data/perfil';
+import { url } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="wrap hero__grid">
+    <div class="hero__texto">
+      <Etiqueta as="p" variante="pieza" color="signal">{t('hero.etiqueta')}</Etiqueta>
+      <h1 id="hero-titulo">
+        {t('hero.titulo')} <span class="acento">{t('hero.tituloAcento')}</span>
+      </h1>
+      <p class="hero__bajada">{t('hero.bajada')}</p>
+      <div class="hero__acciones">
+        <Boton href="#proyectos" tamano="lg">{t('hero.verProyectos')}</Boton>
+        <Boton href="#charlas" variante="contorno" tamano="lg">{t('hero.verCharlas')}</Boton>
+        <Boton href={url(perfil.cv)} variante="contorno" tamano="lg" download>{t('hero.descargarCV')}</Boton>
+      </div>
+    </div>
+    <div class="hero__torre">
+      <TorreBloques />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+    border-bottom: var(--border);
+    background:
+      radial-gradient(circle at 1px 1px, var(--line) 1.2px, transparent 0) 0 0 / 24px 24px,
+      var(--paper);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: center;
+  }
+  .hero__texto {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    line-height: 1.02;
+    max-width: 16ch;
+  }
+  .acento {
+    color: var(--accent);
+  }
+  .hero__bajada {
+    font-size: var(--fs-lead);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 860px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__torre {
+      max-width: 420px;
+      width: 100%;
+      justify-self: center;
+    }
+  }
+  @media (max-width: 420px) {
+    .hero__acciones { display: grid; width: 100%; }
+    .hero__acciones :global(.boton) { width: 100%; }
+  }
+</style>

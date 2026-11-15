@@ -1,0 +1,171 @@
+---
+import NumeroSeccion from './NumeroSeccion.astro';
+import Etiqueta from './Etiqueta.astro';
+import { recorrido } from '../data/recorrido';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { textoSobre } from '../lib/colores';
+
+const t = useTranslations(getIdioma(Astro.url));
+const esPendiente = (s: string) => s.includes('[PENDIENTE');
+---
+
+<section id="recorrido" class="section" aria-labelledby="recorrido-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={1} />
+      <h2 id="recorrido-titulo">{t('recorrido.titulo')}</h2>
+    </div>
+    <p class="section-intro">{t('recorrido.intro')}</p>
+
+    <ol role="list" class="linea">
+      {recorrido.map((rol, i) => (
+        <li class="rol" data-rol={i}>
+          <div class="rol__riel" aria-hidden="true">
+            <span class="rol__bloque" style={`--bg: var(--${rol.color}); --fg: ${textoSobre[rol.color]}`}>
+              {String(recorrido.length - i).padStart(2, '0')}
+            </span>
+          </div>
+          <div class="rol__cabeza">
+            <Etiqueta as="p">
+              {rol.periodo}
+              {rol.actual && <span class="rol__hoy">● {t('recorrido.hoy')}</span>}
+            </Etiqueta>
+            <h3>{rol.titulo}</h3>
+            <p class="rol__empresa">{rol.empresa}</p>
+          </div>
+          <ul class="rol__detalle">
+            {rol.puntos.map((p) => (
+              <li>{esPendiente(p) ? <span class="pendiente">{p}</span> : p}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const roles = document.querySelectorAll<HTMLElement>('.rol');
+  if ('IntersectionObserver' in window && roles.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            roles.forEach((r) => r.classList.toggle('is-activo', r === e.target));
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    roles.forEach((r) => io.observe(r));
+  }
+</script>
+
+<style>
+  .linea {
+    position: relative;
+    display: grid;
+  }
+  /* Riel continuo */
+  .linea::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .rol {
+    position: relative;
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: clamp(1.25rem, 1rem + 2vw, 3rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .rol:last-child {
+    padding-bottom: 0;
+  }
+  .rol__riel {
+    position: relative;
+  }
+  .rol__bloque {
+    position: sticky;
+    top: 1.5rem;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 48px;
+    background: var(--bg);
+    color: var(--fg);
+    border: var(--border);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .rol.is-activo .rol__bloque {
+    transform: translate(-3px, -3px) scale(1.08);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .rol__cabeza {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 0.2rem;
+  }
+  .rol__cabeza h3 {
+    font-size: var(--fs-h3);
+  }
+  .rol__empresa {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .rol__hoy {
+    margin-left: 0.5rem;
+    color: var(--green);
+  }
+  .rol__detalle {
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.25rem 2.5rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    background: var(--paper);
+    display: grid;
+    gap: 0.6rem;
+    align-self: start;
+  }
+  .rol__detalle li::marker {
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .rol {
+      grid-template-columns: 60px minmax(0, 1fr);
+      row-gap: 1.25rem;
+    }
+    .rol__cabeza {
+      grid-column: 2;
+      background: var(--paper);
+      padding-block: 0.6rem;
+      z-index: 2;
+      top: 0;
+    }
+    .rol__bloque { top: 0.6rem; }
+    .rol__detalle {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 420px) {
+    .linea::before { left: 21px; }
+    .rol { grid-template-columns: 48px minmax(0, 1fr); column-gap: 0.85rem; }
+    .rol__bloque { width: 48px; height: 42px; font-size: 0.85rem; }
+    .rol__detalle { padding: 1rem 1rem 1rem 2rem; }
+  }
+</style>

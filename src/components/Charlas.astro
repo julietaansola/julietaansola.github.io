@@ -1,0 +1,279 @@
+---
+import NumeroSeccion from './NumeroSeccion.astro';
+import Etiqueta from './Etiqueta.astro';
+import { charlas } from '../data/charlas';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { youtubeId } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+const destacadas = charlas.filter((c) => c.destacada);
+const resto = charlas.filter((c) => !c.destacada);
+const pend = (s: string) => s.includes('[PENDIENTE');
+const meta = (c: (typeof charlas)[number]) =>
+  [c.tipo, c.evento, c.anio].filter(Boolean).join(' · ');
+const yt = (v?: string) => (v ? youtubeId(v) : null);
+---
+
+<section id="charlas" class="section charlas on-dark" aria-labelledby="charlas-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={3} />
+      <h2 id="charlas-titulo">{t('charlas.titulo')}</h2>
+    </div>
+    <p class="section-intro">{t('charlas.intro')}</p>
+
+    <h3 class="visually-hidden">{t('charlas.destacadas')}</h3>
+    <ul role="list" class="destacadas">
+      {destacadas.map((c, i) => {
+        const v = yt(c.video);
+        return (
+          <li class:list={['destacada', `destacada--${i % 2 ? 'azul' : 'roja'}`]}>
+            <p class="destacada__evento">{c.evento}</p>
+            <h4 class:list={['destacada__titulo', pend(c.titulo) && 'is-pendiente']}>{c.titulo}</h4>
+            <Etiqueta as="p">{meta(c)}</Etiqueta>
+            {v ? (
+              <a
+                class="play stretch"
+                href={c.video}
+                data-video={v.id}
+                data-start={v.start}
+                data-title={c.titulo}
+              >
+                <span class="play__icono" aria-hidden="true">▶</span>
+                {t('charlas.ver')}<span class="visually-hidden">: {c.titulo}</span>
+              </a>
+            ) : (
+              <p class="sin-video">{t('charlas.sinVideo')}</p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    <h3 class="lista__titulo">{t('charlas.mas')}</h3>
+    <ul role="list" class="lista">
+      {resto.map((c) => {
+        const v = yt(c.video);
+        return (
+          <li class="item">
+            <div class="item__txt">
+              <p class:list={['item__titulo', pend(c.titulo) && 'is-pendiente']}>{c.titulo}</p>
+              <Etiqueta as="p" class:list={[pend(c.evento) && 'is-pendiente-meta']}>{meta(c)}</Etiqueta>
+            </div>
+            {v ? (
+              <a class="play" href={c.video} data-video={v.id} data-start={v.start} data-title={c.titulo}>
+                <span class="play__icono" aria-hidden="true">▶</span>
+                {t('charlas.ver')}<span class="visually-hidden">: {c.titulo}</span>
+              </a>
+            ) : (
+              <span class="sin-video">{t('charlas.sinVideo')}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <dialog class="modal" aria-label={t('charlas.modal')}>
+    <div class="modal__caja">
+      <div class="modal__barra">
+        <p class="modal__titulo"></p>
+        <button class="modal__cerrar" type="button" aria-label={t('charlas.cerrar')}>✕</button>
+      </div>
+      <div class="modal__video"></div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.charlas .modal');
+  const slot = dialog?.querySelector<HTMLElement>('.modal__video');
+  const titulo = dialog?.querySelector<HTMLElement>('.modal__titulo');
+
+  if (dialog && slot && titulo && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // abrir en pestaña nueva sigue funcionando
+        e.preventDefault();
+        const id = a.dataset.video!;
+        const start = a.dataset.start ?? '0';
+        // El iframe se crea recién al hacer clic: nada de YouTube se carga antes.
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&start=${encodeURIComponent(start)}`;
+        iframe.title = a.dataset.title ?? 'Video';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        slot.replaceChildren(iframe);
+        titulo.textContent = a.dataset.title ?? '';
+        dialog.showModal();
+      });
+    });
+    const cerrar = () => dialog.close();
+    dialog.querySelector('.modal__cerrar')?.addEventListener('click', cerrar);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) cerrar();
+    });
+    dialog.addEventListener('close', () => slot.replaceChildren());
+  }
+</script>
+
+<style>
+  .charlas {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .destacadas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 2rem;
+  }
+  .destacada {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-height: 300px;
+    padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    border: var(--border-w) solid var(--paper);
+    border-radius: var(--radius-card);
+    box-shadow: 8px 8px 0 var(--signal);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .destacada--roja { background: var(--red); }
+  .destacada--azul { background: var(--accent); }
+  .destacada:has(a:hover),
+  .destacada:has(a:focus-visible) {
+    transform: translate(var(--press), var(--press));
+    box-shadow: 6px 6px 0 var(--signal);
+  }
+  .destacada__evento {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+    letter-spacing: var(--tracking-title);
+    line-height: 1;
+  }
+  .destacada__titulo {
+    font-size: var(--fs-h3);
+    font-weight: 600;
+  }
+  .destacada :global(.etiqueta--texto) { color: rgba(255, 255, 255, 0.88); }
+  .is-pendiente {
+    opacity: 0.9;
+    font-style: italic;
+  }
+
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--tap);
+    padding: 0.55rem 1rem;
+    background: var(--signal);
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-btn);
+    font-weight: 700;
+    text-decoration: none;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+  .destacada .play { margin-top: auto; }
+  .play__icono { font-size: 0.8em; }
+  .stretch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  .sin-video {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--paper);
+  }
+  .item .sin-video { margin: 0; white-space: nowrap; }
+
+  .lista__titulo {
+    margin: 4rem 0 1.25rem;
+    font-size: var(--fs-h3);
+  }
+  .lista {
+    border-top: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+  .item__txt { display: grid; gap: 0.3rem; }
+  .item__titulo {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 560px) {
+    .item { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Modal */
+  .modal {
+    width: min(960px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--paper);
+    overflow: visible;
+  }
+  .modal::backdrop {
+    background: rgba(22, 22, 29, 0.85);
+  }
+  .modal__caja {
+    background: var(--ink);
+    border: var(--border-w) solid var(--paper);
+    border-radius: var(--radius-card);
+    box-shadow: 8px 8px 0 var(--signal);
+    overflow: hidden;
+  }
+  .modal__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-bottom: var(--border-w) solid var(--paper);
+  }
+  .modal__titulo {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .modal__cerrar {
+    flex: none;
+    width: var(--tap);
+    height: var(--tap);
+    background: var(--signal);
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-btn);
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .modal__video {
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .modal__video :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+/**
+ * Pieza: la unidad básica del sistema. Una superficie con borde tinta y
+ * sombra sólida, "apoyada" sobre la página.
+ */
+import type { HTMLTag } from 'astro/types';
+import { textoSobre, type Color } from '../lib/colores';
+
+interface Props {
+  as?: HTMLTag;
+  color?: Color;
+  sombra?: 'card' | 'btn' | 'none';
+  radio?: 'card' | 'btn' | 'tag';
+  presionable?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  as: Tag = 'div',
+  color = 'paper',
+  sombra = 'card',
+  radio = 'card',
+  presionable = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'pieza',
+    `pieza--sombra-${sombra}`,
+    `pieza--radio-${radio}`,
+    presionable && 'pieza--presionable pressable',
+    className,
+  ]}
+  style={`--pieza-bg: var(--${color}); --pieza-fg: ${textoSobre[color]};`}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style is:global>
+  .pieza {
+    background: var(--pieza-bg, var(--paper));
+    color: var(--pieza-fg, var(--ink));
+    border: var(--border);
+  }
+  .pieza--radio-card { border-radius: var(--radius-card); }
+  .pieza--radio-btn { border-radius: var(--radius-btn); }
+  .pieza--radio-tag { border-radius: var(--radius-tag); }
+  .pieza--sombra-card { box-shadow: var(--shadow-card); }
+  .pieza--sombra-btn { box-shadow: var(--shadow-btn); }
+
+  .pieza--presionable.pieza--sombra-card:is(:hover, :focus-within) {
+    transform: translate(var(--press), var(--press));
+    box-shadow: var(--shadow-card-pressed);
+  }
+  .pieza--presionable.pieza--sombra-btn:is(:hover, :focus-visible) {
+    transform: translate(var(--press), var(--press));
+    box-shadow: var(--shadow-btn-pressed);
+  }
+</style>

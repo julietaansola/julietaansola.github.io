@@ -1,0 +1,45 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 44 } = Astro.props;
+---
+
+<span class="monograma" style={`--m: ${size}px`} aria-hidden="true">
+  <span class="monograma__txt">ja</span>
+  <span class="monograma__punto"></span>
+</span>
+
+<style>
+  .monograma {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--m);
+    height: var(--m);
+    flex: none;
+    background: var(--signal);
+    border: var(--border);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .monograma__txt {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: calc(var(--m) * 0.46);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--ink);
+    transform: translate(-2px, 1px);
+  }
+  .monograma__punto {
+    position: absolute;
+    top: calc(var(--m) * 0.12);
+    right: calc(var(--m) * 0.12);
+    width: calc(var(--m) * 0.2);
+    height: calc(var(--m) * 0.2);
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--ink);
+  }
+</style>

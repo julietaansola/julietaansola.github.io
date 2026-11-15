@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Pieza from '../components/Pieza.astro';
+import Boton from '../components/Boton.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Monograma from '../components/Monograma.astro';
+import NumeroSeccion from '../components/NumeroSeccion.astro';
+
+const colores = [
+  { token: '--paper', hex: '#FFFFFF', uso: 'Fondo' },
+  { token: '--ink', hex: '#16161D', uso: 'Texto, bordes, sombras' },
+  { token: '--muted', hex: '#4B4B57', uso: 'Texto secundario' },
+  { token: '--accent', hex: '#1D5BD8', uso: 'Azul: acción principal' },
+  { token: '--signal', hex: '#FFCC00', uso: 'Amarillo: solo fondo' },
+  { token: '--red', hex: '#D92B2B', uso: 'Rojo' },
+  { token: '--green', hex: '#15803D', uso: 'Verde' },
+];
+---
+
+<Base title="Sistema de diseño" description="Tokens y componentes del estilo bloques." noindex>
+  <div class="wrap estilo">
+    <header class="estilo__intro">
+      <Etiqueta>Sistema de diseño</Etiqueta>
+      <h1>Bloques</h1>
+      <p>Cada elemento es una pieza apoyada sobre la página: borde tinta de 2.5px, sombra sólida sin desenfoque y, al pasar el mouse, se presiona.</p>
+    </header>
+
+    <section aria-labelledby="s-color">
+      <div class="section-head"><NumeroSeccion n={1} /><h2 id="s-color">Color</h2></div>
+      <ul role="list" class="grid colores">
+        {colores.map((c) => (
+          <li>
+            <Pieza sombra="btn" radio="btn" class="swatch">
+              <span class="swatch__color" style={`background: var(${c.token})`}></span>
+              <span class="swatch__txt"><code>{c.token}</code><br />{c.hex} · {c.uso}</span>
+            </Pieza>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-tipo">
+      <div class="section-head"><NumeroSeccion n={2} /><h2 id="s-tipo">Tipografía</h2></div>
+      <div class="tipos">
+        <p class="t-h1">Rubik 600 · Títulos</p>
+        <p class="t-h2">Encabezado de sección</p>
+        <p class="t-h3">Subtítulo de tarjeta</p>
+        <p class="t-lead">Manrope para el texto: bajadas y párrafos largos con buena lectura.</p>
+        <Etiqueta>Etiqueta · Manrope 700 · mayúsculas</Etiqueta>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-botones">
+      <div class="section-head"><NumeroSeccion n={3} /><h2 id="s-botones">Botones</h2></div>
+      <div class="fila">
+        <Boton href="#">Primario</Boton>
+        <Boton href="#" variante="contorno">Contorno</Boton>
+        <Boton href="#" variante="senal">Señal</Boton>
+        <Boton variante="tinta">Tinta (button)</Boton>
+        <Boton href="#" tamano="lg">Grande</Boton>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-etiquetas">
+      <div class="section-head"><NumeroSeccion n={4} /><h2 id="s-etiquetas">Etiquetas</h2></div>
+      <div class="fila">
+        <Etiqueta>Texto</Etiqueta>
+        <Etiqueta variante="pieza">Paper</Etiqueta>
+        <Etiqueta variante="pieza" color="signal">Señal</Etiqueta>
+        <Etiqueta variante="pieza" color="accent">Azul</Etiqueta>
+        <Etiqueta variante="pieza" color="red">Rojo</Etiqueta>
+        <Etiqueta variante="pieza" color="green">Verde</Etiqueta>
+        <Etiqueta variante="pieza" color="ink">Tinta</Etiqueta>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-piezas">
+      <div class="section-head"><NumeroSeccion n={5} /><h2 id="s-piezas">Piezas y tarjetas</h2></div>
+      <div class="grid tarjetas">
+        <Pieza class="demo">Pieza estática</Pieza>
+        <Pieza class="demo" color="signal" presionable tabindex="0">Pieza presionable (hover / foco)</Pieza>
+        <Tarjeta href="#" color="green">
+          <Etiqueta>Data platform · 6 min</Etiqueta>
+          <h3><a class="tarjeta__enlace" href="#">Tarjeta con enlace</a></h3>
+          <p>Toda la tarjeta es clickeable; el enlace real está en el título.</p>
+          <span class="tarjeta__cta">Leer el artículo →</span>
+        </Tarjeta>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-marca">
+      <div class="section-head"><NumeroSeccion n={6} /><h2 id="s-marca">Monograma</h2></div>
+      <div class="fila"><Monograma size={44} /><Monograma size={72} /><Monograma size={120} /></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .estilo { padding-block: 4rem 6rem; display: grid; gap: 4.5rem; }
+  .estilo__intro { display: grid; gap: 1rem; max-width: 60ch; }
+  .estilo__intro h1 { font-size: var(--fs-h1); }
+  .estilo__intro p { font-size: var(--fs-lead); color: var(--muted); }
+  .grid { display: grid; gap: 1.5rem; }
+  .colores { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .tarjetas { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
+  :global(.swatch) { overflow: hidden; }
+  .swatch__color { display: block; height: 72px; border-bottom: var(--border); }
+  .swatch__txt { display: block; padding: 0.75rem 0.9rem; font-size: 0.9rem; color: var(--muted); }
+  .swatch__txt code { color: var(--ink); font-weight: 700; }
+  .fila { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; }
+  .tipos { display: grid; gap: 1rem; }
+  .t-h1 { font: 600 var(--fs-h1)/1.05 var(--font-title); letter-spacing: var(--tracking-title); }
+  .t-h2 { font: 600 var(--fs-h2)/1.1 var(--font-title); letter-spacing: var(--tracking-title); }
+  .t-h3 { font: 600 var(--fs-h3)/1.2 var(--font-title); letter-spacing: var(--tracking-title); }
+  .t-lead { font-size: var(--fs-lead); color: var(--muted); max-width: 55ch; }
+  :global(.demo) { padding: 1.5rem; min-height: 140px; font-weight: 600; }
+  .tarjetas h3 { font-size: var(--fs-h3); }
+  .tarjetas p { color: var(--muted); }
+  .tarjeta__cta { font-weight: 700; color: var(--accent); margin-top: auto; }
+</style>

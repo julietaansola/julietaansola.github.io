@@ -1,0 +1,176 @@
+---
+import Monograma from './Monograma.astro';
+import Boton from './Boton.astro';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { url } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+const enHome = Astro.url.pathname === url('/') || Astro.url.pathname === url('/').replace(/\/$/, '');
+const h = (ancla: string) => (enHome ? `#${ancla}` : url(`/#${ancla}`));
+
+const links = [
+  { href: h('recorrido'), label: t('nav.recorrido') },
+  { href: h('proyectos'), label: t('nav.proyectos') },
+  { href: h('charlas'), label: t('nav.charlas') },
+  { href: h('cv'), label: t('nav.cv') },
+  { href: h('sobre-mi'), label: t('nav.sobreMi') },
+];
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="marca" href={url('/')}>
+      <Monograma size={44} />
+      <span class="marca__nombre">{t('site.nombre')}</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principal">
+      <span class="menu-btn__icono" aria-hidden="true"><span></span><span></span><span></span></span>
+      {t('nav.menu')}
+    </button>
+
+    <nav id="nav-principal" class="nav" aria-label={t('nav.label')}>
+      <ul role="list" class="nav__lista">
+        {links.map((l) => (
+          <li><a class="nav__link" href={l.href}>{l.label}</a></li>
+        ))}
+        <li class="nav__cta">
+          <Boton href={h('contacto')} variante="senal">{t('nav.contacto')}</Boton>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('nav-principal');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    border-bottom: var(--border);
+    background: var(--paper);
+    position: relative;
+    z-index: 20;
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 76px;
+    flex-wrap: wrap;
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    min-height: var(--tap);
+  }
+  .marca__nombre {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: var(--tracking-title);
+  }
+  .nav__lista {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .nav__link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 6px;
+  }
+  .nav__cta {
+    margin-left: 0.75rem;
+  }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--tap);
+    padding: 0.5rem 0.9rem;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-btn-pressed);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-btn__icono {
+    display: grid;
+    gap: 3px;
+  }
+  .menu-btn__icono span {
+    display: block;
+    width: 16px;
+    height: 2.5px;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    :global(.js) .menu-btn {
+      display: inline-flex;
+    }
+    .nav {
+      width: 100%;
+    }
+    :global(.js) .nav {
+      display: none;
+    }
+    :global(.js) .nav.is-open {
+      display: block;
+    }
+    .nav__lista {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 1rem;
+    }
+    .nav__lista li {
+      border-top: 1.5px solid var(--line);
+    }
+    .nav__link {
+      width: 100%;
+      padding-inline: 0.25rem;
+    }
+    .nav__cta {
+      margin: 0;
+      padding-top: 1rem;
+    }
+    .nav__cta :global(.boton) {
+      width: 100%;
+    }
+  }
+</style>

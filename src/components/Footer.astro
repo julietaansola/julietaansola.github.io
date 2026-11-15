@@ -1,0 +1,58 @@
+---
+import Monograma from './Monograma.astro';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { perfil } from '../data/perfil';
+import { url } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+const anio = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__marca">
+      <Monograma size={36} />
+      <p>© {anio} {t('site.nombreCompleto')}. {t('footer.hecho')}</p>
+    </div>
+    <ul role="list" class="footer__links">
+      <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={`mailto:${perfil.email}`}>Email</a></li>
+      <li><a href={url('/rss.xml')}>{t('footer.rss')}</a></li>
+      <li><a href="#contenido">{t('footer.arriba')} ↑</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--border);
+    padding-block: 2rem;
+    font-size: 0.95rem;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .footer__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--muted);
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: 0.5rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+</style>

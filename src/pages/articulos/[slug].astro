@@ -1,0 +1,224 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Etiqueta from '../../components/Etiqueta.astro';
+import Boton from '../../components/Boton.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { getArticulos, type Articulo } from '../../lib/articulos';
+import { useTranslations } from '../../i18n/ui';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const articulos = await getArticulos();
+  return articulos.map((articulo, i) => ({
+    params: { slug: articulo.id },
+    // "Siguiente" = el próximo en la lista (más viejo); el último vuelve al primero.
+    props: { articulo, siguiente: articulos.length > 1 ? articulos[(i + 1) % articulos.length] : undefined },
+  }));
+}
+
+interface Props {
+  articulo: Articulo;
+  siguiente?: Articulo;
+}
+
+const { articulo, siguiente } = Astro.props;
+const { data } = articulo;
+const { Content } = await render(articulo);
+const t = useTranslations('es');
+const fecha = data.date.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ficha = data.ficha
+  ? [
+      [t('articulo.rol'), data.ficha.rol],
+      [t('articulo.contexto'), data.ficha.contexto],
+      [t('articulo.usuarios'), data.ficha.usuarios],
+      [t('articulo.piezas'), data.ficha.piezas],
+    ]
+  : [];
+---
+
+<Base title={data.title} description={data.description} ogImage={`/og/${articulo.id}.png`} type="article" noindex={data.draft}>
+  <article class="articulo">
+    <header class="cabeza" style={`--cat: var(--${data.color})`}>
+      <div class="lectura">
+        <a class="volver" href={url('/#proyectos')}>← {t('articulo.volver')}</a>
+        <div class="meta">
+          <Etiqueta variante="pieza" color={data.color}>{data.category}</Etiqueta>
+          <Etiqueta>{`${data.readingTime} ${t('proyectos.minutos')}`}</Etiqueta>
+          <Etiqueta><time datetime={data.date.toISOString()}>{fecha}</time></Etiqueta>
+          {data.draft && <Etiqueta variante="pieza" color="red">{t('articulo.borrador')}</Etiqueta>}
+        </div>
+        <h1>{data.title}</h1>
+        <p class="bajada">{data.description}</p>
+      </div>
+    </header>
+
+    {ficha.length > 0 && (
+      <div class="lectura">
+        <section class="ficha" aria-label={t('articulo.ficha')}>
+          <dl>
+            {ficha.map(([k, v], i) => (
+              <div class="ficha__dato" style={`--c: var(--${['accent', 'green', 'red', 'signal'][i]})`}>
+                <dt><Etiqueta>{k}</Etiqueta></dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    )}
+
+    <div class="lectura prosa">
+      <Content />
+    </div>
+
+    <footer class="lectura pie">
+      {data.tags.length > 0 && (
+        <div class="tags">
+          <h2 class="visually-hidden">{t('articulo.etiquetas')}</h2>
+          <ul role="list">
+            {data.tags.map((tag) => <Etiqueta as="li" variante="pieza">{tag}</Etiqueta>)}
+          </ul>
+        </div>
+      )}
+
+      {siguiente && (
+        <nav class="siguiente" aria-label={t('articulo.siguiente')}>
+          <Etiqueta as="p">{t('articulo.siguiente')}</Etiqueta>
+          <Tarjeta href={url(`/articulos/${siguiente.id}/`)} color={siguiente.data.color} as="div">
+            <Etiqueta as="p">{siguiente.data.category} · {`${siguiente.data.readingTime} ${t('proyectos.minutos')}`}</Etiqueta>
+            <p class="siguiente__titulo"><a class="tarjeta__enlace" href={url(`/articulos/${siguiente.id}/`)}>{siguiente.data.title}</a></p>
+            <span class="siguiente__cta" aria-hidden="true">{t('proyectos.leer')} →</span>
+          </Tarjeta>
+        </nav>
+      )}
+
+      <Boton href={url('/#proyectos')} variante="contorno">← {t('articulo.volver')}</Boton>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .lectura {
+    max-width: calc(var(--read) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .cabeza {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) 2.5rem;
+    border-top: 14px solid var(--cat);
+  }
+  .cabeza .lectura { display: grid; gap: 1.25rem; justify-items: start; }
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); }
+  .bajada { font-size: var(--fs-lead); color: var(--muted); }
+
+  .ficha dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 3rem;
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .ficha__dato {
+    padding: 1rem 1.25rem 1.1rem;
+    border-top: 6px solid var(--c);
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+  }
+  .ficha__dato:nth-child(odd) { border-right: 1.5px solid var(--line); }
+  .ficha__dato:nth-child(n + 3) { box-shadow: inset 0 1.5px 0 var(--line); }
+  .ficha dd { margin: 0; font-weight: 600; }
+  @media (max-width: 560px) {
+    .ficha dl { grid-template-columns: 1fr; }
+    .ficha__dato:nth-child(odd) { border-right: 0; }
+    .ficha__dato:nth-child(n + 2) { box-shadow: inset 0 1.5px 0 var(--line); }
+  }
+
+  /* ===== Prosa ===== */
+  .prosa { font-size: 1.125rem; line-height: 1.75; }
+  .prosa :global(> * + *) { margin-top: 1.25em; }
+  .prosa :global(h2) {
+    font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+    margin-top: 2.4em;
+    padding-top: 0.2em;
+  }
+  .prosa :global(h2::before) {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 12px;
+    margin-bottom: 0.7em;
+    background: var(--signal);
+    border: var(--border);
+    border-radius: 4px;
+  }
+  .prosa :global(h3) { font-size: 1.3rem; margin-top: 2em; }
+  .prosa :global(:is(h2, h3) + *) { margin-top: 0.75em; }
+  .prosa :global(a) { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .prosa :global(strong) { font-weight: 700; }
+  .prosa :global(:is(ul, ol)) { padding-left: 1.4em; }
+  .prosa :global(li + li) { margin-top: 0.45em; }
+  .prosa :global(ul > li::marker) { color: var(--accent); content: '■  '; font-size: 0.8em; }
+  .prosa :global(ol > li::marker) { font-family: var(--font-title); font-weight: 700; }
+  .prosa :global(blockquote) {
+    margin-inline: 0;
+    padding: 1.1rem 1.4rem;
+    background: var(--signal);
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-btn);
+    font-weight: 600;
+  }
+  .prosa :global(blockquote > * + *) { margin-top: 0.6em; }
+  .prosa :global(:not(pre) > code) {
+    font-size: 0.88em;
+    padding: 0.12em 0.4em;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+  }
+  .prosa :global(pre) {
+    padding: 1.1rem 1.25rem;
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-btn);
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .prosa :global(figure) { margin-inline: 0; }
+  .prosa :global(figure img),
+  .prosa :global(p > img) {
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-btn);
+    height: auto;
+  }
+  .prosa :global(figcaption) { margin-top: 0.75rem; font-size: 0.92rem; color: var(--muted); }
+  .prosa :global(hr) { border: 0; border-top: var(--border); margin-block: 2.5em; }
+  .prosa :global(table) { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .prosa :global(:is(th, td)) { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1.5px solid var(--line); }
+
+  .pie { display: grid; gap: 3rem; justify-items: start; padding-block: 4rem 6rem; }
+  .tags ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .siguiente { width: 100%; display: grid; gap: 0.85rem; }
+  .siguiente__titulo {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: var(--fs-h3);
+    letter-spacing: var(--tracking-title);
+    line-height: 1.15;
+  }
+  .siguiente__cta { font-weight: 700; color: var(--accent); }
+</style>

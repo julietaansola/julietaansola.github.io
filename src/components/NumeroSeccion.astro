@@ -1,0 +1,32 @@
+---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
+---
+
+<span class="numero" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+
+<style>
+  .numero {
+    display: inline-grid;
+    place-items: center;
+    min-width: 3.25rem;
+    height: 3.25rem;
+    padding-inline: 0.6rem;
+    flex: none;
+    background: var(--signal);
+    color: var(--ink);
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  :global(.on-dark) .numero {
+    border-color: var(--paper);
+    box-shadow: 4px 4px 0 var(--paper);
+  }
+</style>

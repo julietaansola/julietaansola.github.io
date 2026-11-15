@@ -1,0 +1,89 @@
+# julietaansola.github.io
+
+Sitio personal (portfolio + blog) de Julieta Ansola Berreaute, hecho con [Astro](https://astro.build) y publicado en GitHub Pages: **https://julietaansola.github.io**
+
+## Correr en local
+
+Requiere Node 22 o superior.
+
+```sh
+npm install
+npm run dev       # http://localhost:4321 (muestra también los borradores)
+npm run build     # chequeo de tipos + build a dist/
+npm run preview   # sirve dist/ para revisarlo como en producción
+```
+
+La página `/estilo` muestra los tokens y componentes del sistema de diseño (no se indexa).
+
+## Estructura
+
+```
+src/
+├── components/        Pieza, Boton, Etiqueta, Tarjeta (sistema de diseño) + secciones de la home
+├── content/articulos/ artículos en Markdown
+├── data/              recorrido.ts, charlas.ts, perfil.ts (contenido como datos)
+├── i18n/ui.ts         textos de interfaz (es por defecto, en preparado)
+├── layouts/           Base.astro
+├── pages/             home, /articulos, /articulos/[slug], /estilo, 404, rss.xml, og/*.png
+└── styles/            tokens.css (custom properties) y global.css
+public/
+├── cv.pdf             ← agregalo vos
+└── img/julieta.jpg    ← tu foto (aparece sola cuando existe)
+```
+
+## Escribir un artículo nuevo
+
+1. Creá `src/content/articulos/mi-articulo.md` (el nombre del archivo es la URL: `/articulos/mi-articulo/`).
+2. Frontmatter:
+
+```yaml
+---
+title: 'Título'
+description: 'Bajada de una o dos líneas (también se usa en SEO y RSS).'
+category: 'Platform engineering'
+readingTime: 6            # minutos
+date: 2026-11-15
+draft: true               # true = no se publica; en `npm run dev` sí se ve
+color: accent             # accent | signal | red | green | ink | paper
+ficha:                    # opcional: los 4 datos del encabezado
+  rol: '...'
+  contexto: '...'
+  usuarios: '...'
+  piezas: '...'
+tags: ['Kubernetes', 'MLOps']
+---
+```
+
+3. Escribí en Markdown. Para publicar, cambiá `draft` a `false` y hacé push.
+
+La imagen Open Graph de cada artículo se genera sola en el build (`/og/<slug>.png`).
+
+## Editar recorrido, charlas y CV
+
+- `src/data/recorrido.ts`: roles, del más nuevo al más viejo.
+- `src/data/charlas.ts`: `destacada: true` las muestra como tarjeta grande. El video se abre en un modal con youtube-nocookie y el iframe se carga recién al hacer clic.
+- `src/data/perfil.ts`: perfil, certificaciones, temas, contacto y "Fuera del teclado".
+
+Buscá `[PENDIENTE` en el repo para ver lo que falta completar (`grep -rn "PENDIENTE" src`).
+
+## Sumar inglés
+
+La i18n de Astro ya está configurada (`es` por defecto sin prefijo, `en` en `/en/`):
+
+1. Completá las claves de `en` en `src/i18n/ui.ts` (las que falten caen al español).
+2. Creá las páginas en `src/pages/en/` reutilizando los mismos componentes; detectan el idioma por la URL.
+3. Para contenido traducido, sumá un campo `lang` a la colección o una carpeta `articulos/en/`.
+
+## Deploy
+
+Cada push a `main` corre `.github/workflows/deploy.yml` (workflow oficial de Astro: `withastro/action` + `actions/deploy-pages`) y publica en GitHub Pages.
+
+Configuración única en GitHub: **Settings → Pages → Source: GitHub Actions**.
+
+Si más adelante usás dominio propio: cambiá `site` en `astro.config.mjs` (y en `public/robots.txt`), agregá `public/CNAME` con el dominio y configuralo en Settings → Pages.
+
+## Decisiones
+
+- Sin analytics ni cookies. Las fuentes se cargan desde Google Fonts.
+- Accesibilidad: contraste AA, foco visible, navegación por teclado, áreas táctiles de 44px, `prefers-reduced-motion` respetado.
+- Estilo "bloques": formas propias, sin ladrillos con tetones ni referencias visuales a marcas de juguetes.

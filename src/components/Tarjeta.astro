@@ -1,0 +1,84 @@
+---
+/**
+ * Tarjeta: pieza grande con una pieza de color arriba. Si recibe `href`,
+ * toda la tarjeta es clickeable (el enlace real está en el título).
+ */
+import Pieza from './Pieza.astro';
+import type { Color } from '../lib/colores';
+
+interface Props {
+  href?: string;
+  color?: Color;
+  as?: 'article' | 'div' | 'li';
+  class?: string;
+}
+
+const { href, color = 'accent', as = 'article', class: className } = Astro.props;
+---
+
+<Pieza
+  as={as}
+  presionable={Boolean(href)}
+  class:list={['tarjeta', href && 'tarjeta--link', className]}
+>
+  <div class="tarjeta__tope" style={`background: var(--${color})`} aria-hidden="true">
+    <span></span><span></span>
+  </div>
+  <div class="tarjeta__cuerpo">
+    <slot />
+  </div>
+</Pieza>
+
+<style is:global>
+  .tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+  .tarjeta__tope {
+    height: 3.25rem;
+    border-bottom: var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 1.25rem;
+  }
+  /* Detalle de "unión" de la pieza: dos rectángulos bajos, sin tetones */
+  .tarjeta__tope span {
+    width: 2.25rem;
+    height: 0.6rem;
+    border: var(--border);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .tarjeta__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.5rem 1.4rem 1.6rem;
+    flex: 1;
+  }
+  /* Enlace estirado: el <a> del título cubre toda la tarjeta */
+  .tarjeta--link a.tarjeta__enlace {
+    text-decoration: none;
+  }
+  .tarjeta--link a.tarjeta__enlace::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  .tarjeta--link a.tarjeta__enlace:focus-visible {
+    outline: none;
+  }
+  .tarjeta--link:has(a.tarjeta__enlace:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .tarjeta--link:hover .tarjeta__cta {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

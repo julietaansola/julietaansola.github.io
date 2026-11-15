@@ -1,0 +1,45 @@
+---
+import Boton from './Boton.astro';
+import { perfil } from '../data/perfil';
+import { getIdioma, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getIdioma(Astro.url));
+---
+
+<section id="contacto" class="section contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap">
+    <div class="contacto__pieza">
+      <h2 id="contacto-titulo">{t('contacto.titulo')}</h2>
+      <p>{t('contacto.bajada')}</p>
+      <div class="acciones">
+        <Boton href={perfil.linkedin} variante="tinta" tamano="lg" rel="me noopener">{t('contacto.linkedin')} →</Boton>
+        <Boton href={`mailto:${perfil.email}`} variante="contorno" tamano="lg">{t('contacto.email')}</Boton>
+      </div>
+      <p class="email">{perfil.email}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto__pieza {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    padding: clamp(2rem, 1.5rem + 4vw, 4.5rem);
+    background: var(--signal);
+    border: var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  h2 {
+    font-size: var(--fs-h2);
+    max-width: 20ch;
+  }
+  p { font-size: var(--fs-lead); max-width: 55ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .email { font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    .acciones { display: grid; width: 100%; }
+    .acciones :global(.boton) { width: 100%; white-space: normal; }
+  }
+</style>

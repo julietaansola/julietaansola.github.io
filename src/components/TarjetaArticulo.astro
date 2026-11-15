@@ -1,0 +1,44 @@
+---
+import Tarjeta from './Tarjeta.astro';
+import Etiqueta from './Etiqueta.astro';
+import type { Articulo } from '../lib/articulos';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { url } from '../lib/url';
+
+interface Props {
+  articulo: Articulo;
+  nivel?: 'h2' | 'h3';
+}
+const { articulo, nivel: H = 'h3' } = Astro.props;
+const { data } = articulo;
+const t = useTranslations(getIdioma(Astro.url));
+---
+
+<Tarjeta href={url(`/articulos/${articulo.id}/`)} color={data.color} as="li">
+  <Etiqueta as="p">
+    {data.category} · {`${data.readingTime} ${t('proyectos.minutos')}`}
+    {data.draft && <span class="borrador"> · {t('articulo.borrador')}</span>}
+  </Etiqueta>
+  <H class="titulo"><a class="tarjeta__enlace" href={url(`/articulos/${articulo.id}/`)}>{data.title}</a></H>
+  <p class="desc">{data.description}</p>
+  <span class="tarjeta__cta" aria-hidden="true">{t('proyectos.leer')} →</span>
+</Tarjeta>
+
+<style>
+  .titulo {
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+  }
+  .desc {
+    color: var(--muted);
+  }
+  .tarjeta__cta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .borrador {
+    color: var(--red);
+  }
+</style>

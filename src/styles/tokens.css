@@ -1,0 +1,46 @@
+/* ===== Tokens del sistema "bloques" ===== */
+:root {
+  /* Color */
+  --paper: #ffffff;
+  --ink: #16161d;
+  --muted: #4b4b57;
+  --line: rgba(22, 22, 29, 0.16);
+  --accent: #1d5bd8; /* azul */
+  --signal: #ffcc00; /* amarillo: solo como fondo, con texto en tinta */
+  --red: #d92b2b;
+  --green: #15803d;
+  --tint: #f5f5f2; /* fondo suave para zonas secundarias */
+
+  /* Piezas */
+  --border-w: 2.5px;
+  --border: var(--border-w) solid var(--ink);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-tag: 8px;
+  --shadow-card: 6px 6px 0 var(--ink);
+  --shadow-card-pressed: 4px 4px 0 var(--ink);
+  --shadow-btn: 4px 4px 0 var(--ink);
+  --shadow-btn-pressed: 2px 2px 0 var(--ink);
+  --press: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur: 140ms;
+
+  /* Tipografía */
+  --font-title: 'Rubik', system-ui, sans-serif;
+  --font-text: 'Manrope', system-ui, sans-serif;
+  --tracking-title: -0.03em;
+  --tracking-label: 0.07em;
+  --fs-h1: clamp(2.25rem, 1.4rem + 4vw, 4.25rem);
+  --fs-h2: clamp(1.85rem, 1.3rem + 2.4vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-label: 0.78rem; /* ~12.5px */
+
+  /* Layout */
+  --max: 1160px;
+  --read: 720px;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --tap: 44px;
+}

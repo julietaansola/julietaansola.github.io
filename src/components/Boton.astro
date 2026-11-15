@@ -1,0 +1,71 @@
+---
+/**
+ * Botón-pieza. Con `href` se renderiza como enlace; si no, como <button>.
+ * Variantes: primario (azul), contorno (blanco), señal (amarillo), tinta.
+ */
+interface Props {
+  href?: string;
+  variante?: 'primario' | 'contorno' | 'senal' | 'tinta';
+  tamano?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variante = 'primario', tamano = 'md', type = 'button', class: className, ...rest } =
+  Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['boton', `boton--${variante}`, `boton--${tamano}`, 'pressable', className]}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style is:global>
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: var(--tap);
+    padding: 0.65rem 1.15rem;
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-btn);
+    font-family: var(--font-text);
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .boton--lg {
+    min-height: 52px;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.04rem;
+  }
+  .boton:hover,
+  .boton:focus-visible {
+    transform: translate(var(--press), var(--press));
+    box-shadow: var(--shadow-btn-pressed);
+  }
+  .boton:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .boton--primario { background: var(--accent); color: var(--paper); }
+  .boton--contorno { background: var(--paper); color: var(--ink); }
+  .boton--senal { background: var(--signal); color: var(--ink); }
+  .boton--tinta { background: var(--ink); color: var(--paper); }
+
+  /* Sobre fondo oscuro, la sombra pasa a amarillo para seguir viéndose */
+  .on-dark .boton { box-shadow: 4px 4px 0 var(--signal); border-color: var(--paper); }
+  .on-dark .boton:hover,
+  .on-dark .boton:focus-visible { box-shadow: 2px 2px 0 var(--signal); }
+</style>

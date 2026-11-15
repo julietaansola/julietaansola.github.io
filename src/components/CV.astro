@@ -1,0 +1,97 @@
+---
+import NumeroSeccion from './NumeroSeccion.astro';
+import Etiqueta from './Etiqueta.astro';
+import Pieza from './Pieza.astro';
+import Boton from './Boton.astro';
+import { perfil } from '../data/perfil';
+import { getIdioma, useTranslations } from '../i18n/ui';
+import { url } from '../lib/url';
+
+const t = useTranslations(getIdioma(Astro.url));
+const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
+---
+
+<section id="cv" class="section" aria-labelledby="cv-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={4} />
+      <h2 id="cv-titulo">{t('cv.titulo')}</h2>
+    </div>
+
+    <div class="cv">
+      <Pieza class="cv__perfil" color="signal">
+        <h3>{t('cv.perfil')}</h3>
+        <p>{perfil.resumen}</p>
+        <Boton href={url(perfil.cv)} download tamano="lg">↓ {t('cv.descargar')}</Boton>
+      </Pieza>
+
+      <div class="cv__col">
+        <div>
+          <h3>{t('cv.certificaciones')}</h3>
+          <ul role="list" class="certs">
+            {perfil.certificaciones.map((c, i) => (
+              <li><span class="certs__marca" style={`background: var(--${colores[i % colores.length]})`} aria-hidden="true"></span>{c}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{t('cv.temas')}</h3>
+          <ul role="list" class="temas">
+            {perfil.temas.map((tema) => <Etiqueta as="li" variante="pieza">{tema}</Etiqueta>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cv {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: start;
+  }
+  :global(.cv__perfil) {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  }
+  :global(.cv__perfil) p {
+    font-size: var(--fs-lead);
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: 1rem;
+  }
+  .cv__col {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .certs {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .certs li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-weight: 600;
+  }
+  .certs__marca {
+    flex: none;
+    width: 22px;
+    height: 16px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+  }
+  .temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  @media (max-width: 860px) {
+    .cv { grid-template-columns: 1fr; }
+  }
+</style>
