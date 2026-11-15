@@ -7,8 +7,8 @@ export const perfil = {
   /** Archivo en public/; también es el nombre con el que se descarga. */
   cv: '/Julieta-Ansola-Data-AI-Specialist.pdf',
   resumen: {
-    en: 'Over six years in platform engineering, DevOps and cloud infrastructure. I specialize in Kubernetes-based platforms, large-scale and real-time data processing, deployment automation, observability and AI infrastructure.',
-    es: 'Más de seis años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA.',
+    en: 'Over eight years in platform engineering, DevOps and cloud infrastructure. I specialize in Kubernetes-based platforms, large-scale and real-time data processing, deployment automation, observability and AI infrastructure.',
+    es: 'Más de ocho años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA.',
   } satisfies Tx,
   certificaciones: [
     'Certified Kubernetes Administrator (CKA)',
