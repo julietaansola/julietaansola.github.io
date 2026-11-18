@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getIdioma, useTranslations, locale, rutas, type Idioma } from '../i18n/ui';
 import { url } from '../lib/url';
+import { perfil } from '../data/perfil';
 
 interface Props {
   title?: string;
@@ -27,13 +28,27 @@ const {
   alternativas = {},
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${t('site.nombre')}` : `${t('site.nombreCompleto')} · Data & AI platforms`;
+const fullTitle = title ? `${title} · ${t('site.nombre')}` : `${t('site.nombreCompleto')} · Data & AI Specialist | Data Platforms, MLOps, Kubernetes, AWS`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(url(ogImage), Astro.site);
 const hreflangs = (Object.entries(alternativas) as [Idioma, string][]).map(([l, path]) => ({
   hreflang: locale[l].html,
   href: new URL(url(path), Astro.site).href,
 }));
+const esHome = Astro.url.pathname === url(rutas.home[lang]);
+const personaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t('site.nombreCompleto'),
+  jobTitle: 'Data and AI Specialist',
+  url: new URL(url(rutas.home[lang]), Astro.site).href,
+  email: `mailto:${perfil.email}`,
+  sameAs: [perfil.linkedin],
+  address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+  worksFor: { '@type': 'Organization', name: 'Tapi' },
+  knowsAbout: ['Data platforms', 'Data engineering', 'Real-time data', 'Apache Kafka', 'Apache Spark', 'Kubernetes', 'MLOps', 'LLMOps', 'Generative AI', 'AWS', 'Terraform', 'Observability', 'FinOps'],
+  hasCredential: perfil.certificaciones.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
+};
 const alternativa = alternativas[otro] ? url(alternativas[otro]!) : undefined;
 ---
 
@@ -73,6 +88,7 @@ const alternativa = alternativas[otro] ? url(alternativas[otro]!) : undefined;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap"
     />
+    {esHome && <script type="application/ld+json" set:html={JSON.stringify(personaLd)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

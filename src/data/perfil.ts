@@ -7,8 +7,8 @@ export const perfil = {
   /** Archivo en public/; también es el nombre con el que se descarga. */
   cv: '/Julieta-Ansola-Data-AI-Specialist.pdf',
   resumen: {
-    en: 'Over eight years in platform engineering, DevOps and cloud infrastructure. I specialize in Kubernetes-based platforms, large-scale and real-time data processing, deployment automation, observability and AI infrastructure.',
-    es: 'Más de ocho años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA.',
+    en: 'Over eight years in platform engineering, DevOps and cloud infrastructure. I specialize in Kubernetes-based platforms, large-scale and real-time data processing, deployment automation, observability and AI infrastructure. I led the technical direction of a data and AI platform serving the companies of a financial holding, and as an AWS Solutions Architect I advised more than 250 companies.',
+    es: 'Más de ocho años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA. Lideré la dirección técnica de una plataforma de datos e IA para las empresas de un holding financiero y, como Solutions Architect en AWS, asesoré a más de 250 empresas.',
   } satisfies Tx,
   certificaciones: [
     'Certified Kubernetes Administrator (CKA)',
@@ -19,13 +19,16 @@ export const perfil = {
   ],
   temas: [
     { en: 'Data platforms', es: 'Plataformas de datos' },
-    'Streaming',
+    'Kafka',
+    'Spark',
     'Kubernetes',
     'MLOps',
+    'LLMOps',
     { en: 'GenAI and agents', es: 'GenAI y agentes' },
     { en: 'Observability', es: 'Observabilidad' },
     'Terraform',
     'AWS',
+    'Python',
     'FinOps',
   ] as (Tx | string)[],
   fueraDelTeclado: {

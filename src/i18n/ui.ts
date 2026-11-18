@@ -31,7 +31,7 @@ export const ui = {
     'site.nombre': 'Julieta Ansola',
     'site.nombreCompleto': 'Julieta Ansola Berreaute',
     'site.descripcion':
-      'Julieta Ansola Berreaute, Data and AI Specialist in Buenos Aires. Data and AI platforms: streaming, Kubernetes, MLOps and GenAI in production.',
+      'Julieta Ansola Berreaute, Data and AI Specialist in Buenos Aires with 8+ years in platform engineering. Data and AI platforms, real-time data, Kubernetes, MLOps, LLMOps and GenAI in production on AWS.',
     'site.saltar': 'Skip to content',
     'site.idioma': 'Language',
     'site.cambiarIdioma': 'Leer en español',
@@ -45,7 +45,7 @@ export const ui = {
     'nav.sobreMi': 'About me',
     'nav.contacto': 'Contact',
 
-    'hero.etiqueta': 'Data & AI platforms · Buenos Aires',
+    'hero.etiqueta': 'Data & AI Specialist · Buenos Aires',
     'hero.titulo': 'I build the platforms that take data and AI',
     'hero.tituloAcento': 'to production.',
     'hero.bajada':
@@ -126,7 +126,7 @@ export const ui = {
     'site.nombre': 'Julieta Ansola',
     'site.nombreCompleto': 'Julieta Ansola Berreaute',
     'site.descripcion':
-      'Julieta Ansola Berreaute, Data and AI Specialist en Buenos Aires. Plataformas de datos e IA: streaming, Kubernetes, MLOps y GenAI en producción.',
+      'Julieta Ansola Berreaute, Data and AI Specialist en Buenos Aires con más de 8 años en ingeniería de plataforma. Plataformas de datos e IA, datos en tiempo real, Kubernetes, MLOps, LLMOps y GenAI en producción sobre AWS.',
     'site.saltar': 'Saltar al contenido',
     'site.idioma': 'Idioma',
     'site.cambiarIdioma': 'Read in English',
@@ -140,7 +140,7 @@ export const ui = {
     'nav.sobreMi': 'Sobre mí',
     'nav.contacto': 'Contacto',
 
-    'hero.etiqueta': 'Data & AI platforms · Buenos Aires',
+    'hero.etiqueta': 'Data & AI Specialist · Buenos Aires',
     'hero.titulo': 'Construyo las plataformas que llevan datos e IA',
     'hero.tituloAcento': 'a producción.',
     'hero.bajada':
