@@ -28,9 +28,7 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
       <Pieza class="cv__perfil" color="signal">
         <h3>{t('cv.perfil')}</h3>
         <p>{tx(perfil.resumen, lang)}</p>
-        <p class="study">Técnico Superior en Programación · Teclab<br />{lang === 'en' ? 'Native Spanish · English B2' : 'Español nativo · Inglés B2'}</p>
         {cvDisponible && <Boton href={url(perfil.cv)} download={cvNombreArchivo} tamano="lg">↓ {t('cv.descargar')}</Boton>}
-        <Boton href={url(perfil.cvArquitectura)} download variante="contorno">{t('cv.arquitectura')}</Boton>
       </Pieza>
 
       <div class="cv__col">
@@ -74,7 +72,6 @@ const colores = ['accent', 'green', 'red', 'signal', 'ink'] as const;
     margin-bottom: 1rem;
   }
   :global(.cv__perfil .boton) { white-space: normal; text-align: center; max-width: 100%; }
-  :global(.cv__perfil .study) { font-size: 1rem; font-weight: 700; }
   .cv__col {
     display: grid;
     gap: 2.5rem;
