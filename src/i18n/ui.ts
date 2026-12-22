@@ -50,7 +50,7 @@ export const ui = {
     'hero.bajada': 'I’m Julieta, a former AWS Solutions Architect. I led a data platform for a group of 30+ companies. Today I work on AI at Tapi and build open-source tools for accessible waiting rooms.',
     'hero.verProyectos': 'See projects',
     'hero.verCharlas': 'See talks',
-    'hero.descargarCV': 'Choose a CV',
+    'hero.descargarCV': 'View CV',
     'hero.torre': 'Tower of blocks with the areas I work in',
 
     'recorrido.titulo': 'Professional experience',
@@ -86,7 +86,6 @@ export const ui = {
     'cv.temas': 'Topics',
     'cv.descargar': 'Platform engineering · PDF',
     'charlas.invitar': 'Invite me to speak',
-    'cv.arquitectura': 'Solutions architecture · PDF',
 
     'fuera.titulo': 'Away from the keyboard',
     'fuera.favorito': 'Favorite sets',
@@ -144,7 +143,7 @@ export const ui = {
     'hero.bajada': 'Soy Julieta, ex Solutions Architect en AWS. Lideré una plataforma de datos para un grupo de más de 30 empresas. Hoy trabajo con IA en Tapi y creo herramientas de código abierto para salas de espera accesibles.',
     'hero.verProyectos': 'Ver proyectos',
     'hero.verCharlas': 'Ver charlas',
-    'hero.descargarCV': 'Elegir CV',
+    'hero.descargarCV': 'Ver CV',
     'hero.torre': 'Torre de bloques con las áreas en las que trabajo',
 
     'recorrido.titulo': 'Experiencia profesional',
@@ -180,7 +179,6 @@ export const ui = {
     'cv.temas': 'Temas',
     'cv.descargar': 'Ingeniería de plataformas · PDF',
     'charlas.invitar': 'Invitame a dar una charla',
-    'cv.arquitectura': 'Arquitectura de soluciones · PDF',
 
     'fuera.titulo': 'Fuera del teclado',
     'fuera.favorito': 'Sets favoritos',

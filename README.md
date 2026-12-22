@@ -96,4 +96,4 @@ Si más adelante usás dominio propio: cambiá `site` en `astro.config.mjs` (y e
 
 La portada separa proyectos y artículos. Los casos se enlazan por la clave de traducción del artículo. Las dos charlas destacadas usan las miniaturas públicas de los videos, con el reproductor bajo demanda.
 
-El enlace anterior al PDF conserva el perfil de ingeniería de plataformas. El otro archivo es la versión de arquitectura de soluciones. Para actualizar las dos versiones, editá `scripts/resumes.py`, instalá ReportLab 4 en un entorno de Python y ejecutá `python3 scripts/resumes.py` en la raíz. Revisá los dos PDF y confirmá que las fechas coincidan con `src/data/recorrido.ts`.
+El CV de ingeniería de plataformas conserva la URL original. Para actualizarlo, editá `scripts/resumes.py`, instalá ReportLab 4 en un entorno de Python y ejecutá `python3 scripts/resumes.py` en la raíz. Revisá el PDF y confirmá que las fechas coincidan con `src/data/recorrido.ts`.

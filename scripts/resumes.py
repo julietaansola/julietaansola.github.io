@@ -1,4 +1,4 @@
-"""Build both public, English résumés. Run from the repo root with ReportLab 4."""
+"""Build the public résumé in English. Run from the repo root with ReportLab 4."""
 from pathlib import Path
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -95,18 +95,16 @@ class Resume:
         self.pdf.showPage()
 
 
-def build(arch):
-    focus = "Data & AI Solutions Architect  /  Technical Leadership" if arch else "Data & AI Platform Engineering  /  Staff & Principal"
-    r = Resume("Julieta-Ansola-Solutions-Architect.pdf" if arch else "Julieta-Ansola-Data-AI-Specialist.pdf", focus)
+def build():
+    focus = "Data & AI Platform Engineering  /  Staff & Principal"
+    r = Resume("Julieta-Ansola-Data-AI-Specialist.pdf", focus)
     r.start(1)
     r.paragraph(
-        "Former AWS Solutions Architect with 8+ years in engineering. I led platform architecture for a financial group and advised businesses across three countries. I help teams decide what to standardize, where to delegate ownership and how to measure cost and reliability."
-        if arch else
         "I build self-service platforms for data and AI teams. In 8+ years, I went from building web applications to leading a federated data platform. I use versioned infrastructure and automated quality checks to help teams ship changes independently.",
         size=11.5)
     r.y += 5
     r.rule(r.y-5)
-    stats = [("250+", "AWS customers advised") if arch else ("Days to minutes", "Infrastructure request time"),
+    stats = [("Days to minutes", "Infrastructure request time"),
              ("30+", "Companies in the group"), ("~45%", "Cloud cost reduction")]
     for i, (number, caption) in enumerate(stats):
         left = X + i * 174
@@ -121,7 +119,6 @@ def build(arch):
     ])
     r.job("Data Platform Tech Lead", "itti", "May 2026 – Nov 2026", [
         "Set the technical roadmap and architecture standards for a federated data and AI platform serving GV Holding, a financial group of more than 30 companies.",
-        "Defined which capabilities the platform team would operate centrally and which data products each business unit would own." if arch else
         "Led design reviews and mentored engineers responsible for Kubernetes, streaming, MLOps and generative AI workloads.",
         "Cut cloud infrastructure costs by approximately 45% while supporting production data and AI workloads.",
     ])
@@ -132,7 +129,6 @@ def build(arch):
     ])
     r.job("Solutions Architect", "Amazon Web Services", "Sep 2022 – Jun 2024", [
         "Advised 250+ small and midsize businesses in Argentina, Uruguay and Paraguay on cloud adoption, data lakes, analytics and machine learning.",
-        "Translated customer requirements into architecture proposals, deployment patterns and monitoring plans. Helped teams evaluate cost, latency and reliability." if arch else
         "Helped engineering teams standardize Kubernetes deployments, automate infrastructure and benchmark model performance and cost.",
     ])
     r.finish()
@@ -160,7 +156,6 @@ def build(arch):
         ("AWS re:Invent 2025  /  Cross-company data mesh with Amazon SageMaker", "https://www.youtube.com/watch?v=2t1X2Wp5qZM&t=238s"),
         ("TEDx Viedma  /  ¿Cómo te das cuenta de que está lloviendo?", "https://www.youtube.com/watch?v=s_DcPG9N9-4&t=11s"),
         ("Tech4Impact  /  Building a federated platform", "https://www.youtube.com/watch?v=EMtc_aK1P10"),
-        ("Architecture  /  Understand before you diagram", HOME+"articles/understand-before-you-diagram/") if arch else
         ("Platform engineering  /  An internal developer platform for data and AI", HOME+"articles/internal-developer-platform-for-data-and-ai/"),
         ("LLMOps  /  Evaluating model and prompt changes before deployment", HOME+"articles/evaluate-before-you-deploy-llm-quality-gates/"),
     ]:
@@ -169,11 +164,8 @@ def build(arch):
     r.y += 6
     r.section("Technical skills")
     for line in [
-        "Architecture reviews, technical roadmaps, data governance, federated ownership and FinOps." if arch else
         "Python, SQL, TypeScript, Kubernetes, EKS, Terraform, GitOps, GitHub Actions and GitLab CI.",
-        "AWS, Kubernetes, Terraform, Kafka, Kinesis, Spark, Glue, SageMaker and data lakes." if arch else
         "AWS, Kafka, Kinesis, Spark, Glue, SageMaker, MLOps, LLM evaluation and feature stores.",
-        "Python, SQL, TypeScript, MLOps, LLM evaluation, observability and infrastructure as code." if arch else
         "Prometheus, Grafana, CloudWatch, cloud cost optimization, mentoring and architecture reviews.",
     ]:
         r.paragraph(line)
@@ -186,5 +178,4 @@ def build(arch):
 
 
 if __name__ == "__main__":
-    build(False)
-    build(True)
+    build()
