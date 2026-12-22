@@ -3,7 +3,6 @@ import type { Tx } from '../i18n/ui';
 /** Datos personales y de contacto usados en varias páginas. */
 export const perfil = {
   github: 'https://github.com/julietaansola',
-  cvArquitectura: '/Julieta-Ansola-Solutions-Architect.pdf',
   linkedin: 'https://linkedin.com/in/julieta-ansola',
   email: 'julietaansolaberreaute@gmail.com',
   /** Archivo en public/; también es el nombre con el que se descarga. */

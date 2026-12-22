@@ -13,7 +13,10 @@ for (const lang of ['', 'es/']) {
   const links = [...html.matchAll(/\shref="([^"]+)"/g)].map(m => m[1])
   assert(links.includes('https://julietaansola.github.io/Te-llaman/'))
   const pdfs = new Set(links.filter(x => x.endsWith('.pdf')))
-  assert.equal(pdfs.size, 2)
+  assert.deepEqual([...pdfs], ['/Julieta-Ansola-Data-AI-Specialist.pdf'])
+  const cv = html.split('id="cv"')[1].split('</section>')[0]
+  assert.equal([...cv.matchAll(/href="[^"]+\.pdf"/g)].length, 1)
+  assert.doesNotMatch(cv, /Teclab|English B2|Inglés B2/)
   for (const path of pdfs) assert.equal(readFileSync('dist'+path, 'latin1').slice(0,5), '%PDF-')
   for (const path of links.filter(x => /^\/(articles|es\/articulos)\//.test(x))) {
     assert(existsSync('dist'+path+'index.html'), path)
