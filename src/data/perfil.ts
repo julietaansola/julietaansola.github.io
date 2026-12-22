@@ -2,20 +2,21 @@ import type { Tx } from '../i18n/ui';
 
 /** Datos personales y de contacto usados en varias páginas. */
 export const perfil = {
+  github: 'https://github.com/julietaansola',
+  cvArquitectura: '/Julieta-Ansola-Solutions-Architect.pdf',
   linkedin: 'https://linkedin.com/in/julieta-ansola',
   email: 'julietaansolaberreaute@gmail.com',
   /** Archivo en public/; también es el nombre con el que se descarga. */
   cv: '/Julieta-Ansola-Data-AI-Specialist.pdf',
   resumen: {
-    en: 'Over eight years in platform engineering, DevOps and cloud infrastructure. I specialize in Kubernetes-based platforms, large-scale and real-time data processing, deployment automation, observability and AI infrastructure. I led the technical direction of a data and AI platform serving the companies of a financial holding, and as an AWS Solutions Architect I advised more than 250 companies.',
-    es: 'Más de ocho años en ingeniería de plataforma, DevOps e infraestructura cloud. Me especializo en plataformas sobre Kubernetes, procesamiento de datos a gran escala y en tiempo real, automatización de despliegues, observabilidad e infraestructura de IA. Lideré la dirección técnica de una plataforma de datos e IA para las empresas de un holding financiero y, como Solutions Architect en AWS, asesoré a más de 250 empresas.',
+    en: 'I work on data and AI at Tapi. Previously I led a federated data platform for a group of 30+ companies at itti, where I helped reduce cloud infrastructure costs by about 45%. At AWS I advised 250+ businesses on cloud and data architecture.',
+    es: 'Trabajo en datos e IA en Tapi. En itti lideré una plataforma federada para un grupo de más de 30 empresas y contribuí a reducir cerca de un 45 % los costos de infraestructura cloud. En AWS asesoré a más de 250 empresas.',
   } satisfies Tx,
   certificaciones: [
-    'Certified Kubernetes Administrator (CKA)',
-    'AWS Certified Security – Specialty',
-    'AWS Certified Solutions Architect – Associate',
-    'GitLab Certified Git Associate',
-    'AWS Community Builder',
+    'Certified Kubernetes Administrator (2025–2027)',
+    'AWS Certified Security – Specialty (2023–2026)',
+    'AWS Certified Solutions Architect – Associate (2022–2025)',
+    'GitLab Certified Git Associate (2021)',
   ],
   temas: [
     { en: 'Data platforms', es: 'Plataformas de datos' },

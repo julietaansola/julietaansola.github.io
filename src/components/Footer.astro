@@ -16,6 +16,8 @@ const anio = new Date().getFullYear();
       <p>© {anio} {t('site.nombreCompleto')}. {t('footer.hecho')}</p>
     </div>
     <ul role="list" class="footer__links">
+      <li><a href={url(rutas.home[lang]) + '#sobre-mi'}>{t('nav.sobreMi')}</a></li>
+      <li><a href={perfil.github} rel="me">GitHub</a></li>
       <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
       <li><a href={`mailto:${perfil.email}`}>Email</a></li>
       <li><a href={url(rutas.rss[lang])}>{t('footer.rss')}</a></li>

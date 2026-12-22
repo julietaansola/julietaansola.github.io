@@ -1,0 +1,53 @@
+---
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
+import NumeroSeccion from './NumeroSeccion.astro';
+import TarjetaArticulo from './TarjetaArticulo.astro';
+import Boton from './Boton.astro';
+import { getArticulos } from '../lib/articulos';
+import { getIdioma, useTranslations, rutas } from '../i18n/ui';
+import { url } from '../lib/url';
+
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
+const articulos = await getArticulos(lang);
+---
+
+<section id="articulos" class="section proyectos" aria-labelledby="articulos-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <NumeroSeccion n={n} />
+      <h2 id="articulos-titulo">{t('proyectos.titulo')}</h2>
+    </div>
+    <p class="section-intro">{t('proyectos.intro')}</p>
+
+    {articulos.length > 0 ? (
+      <ul role="list" class="grilla">
+        {articulos.slice(0, 3).map((a) => <TarjetaArticulo articulo={a} />)}
+      </ul>
+    ) : (
+      <p>{t('proyectos.vacio')}</p>
+    )}
+
+    <div class="mas">
+      <Boton href={url(rutas.articulos[lang])} variante="contorno">{t('proyectos.verTodos')} →</Boton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proyectos {
+    background: var(--tint);
+    border-block: var(--border);
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 2rem;
+  }
+  .mas {
+    margin-top: 3rem;
+  }
+</style>

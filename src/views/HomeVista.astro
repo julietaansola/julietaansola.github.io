@@ -1,6 +1,7 @@
 ---
 /** Home, compartida por / (inglés) y /es/ (español). Los componentes leen el idioma de la URL. */
 import Base from '../layouts/Base.astro';
+import Articulos from '../components/Articulos.astro';
 import Hero from '../components/Hero.astro';
 import Recorrido from '../components/Recorrido.astro';
 import MapaConocimientos from '../components/MapaConocimientos.astro';
@@ -14,11 +15,12 @@ import { rutas } from '../i18n/ui';
 
 <Base alternativas={rutas.home}>
   <Hero />
-  <Recorrido n={1} />
-  <MapaConocimientos n={2} />
-  <Proyectos n={3} />
-  <Charlas n={4} />
-  <CV n={5} />
-  <FueraDelTeclado n={6} />
+  <Proyectos n={1} />
+  <Charlas n={2} />
+  <Recorrido n={3} />
+  <Articulos n={4} />
+  <MapaConocimientos n={5} />
+  <CV n={6} />
+  <FueraDelTeclado n={7} />
   <Contacto />
 </Base>

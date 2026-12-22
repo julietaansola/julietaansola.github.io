@@ -30,32 +30,30 @@ export const ui = {
   en: {
     'site.nombre': 'Julieta Ansola',
     'site.nombreCompleto': 'Julieta Ansola Berreaute',
-    'site.descripcion':
-      'Julieta Ansola Berreaute, Data and AI Specialist in Buenos Aires with 8+ years in platform engineering. Data and AI platforms, real-time data, Kubernetes, MLOps, LLMOps and GenAI in production on AWS.',
+    'site.descripcion': 'Julieta Ansola Berreaute builds data and AI platforms and accessible open-source tools. Former AWS Solutions Architect and speaker at AWS re:Invent and TEDx.',
     'site.saltar': 'Skip to content',
     'site.idioma': 'Language',
     'site.cambiarIdioma': 'Leer en español',
 
     'nav.label': 'Main',
     'nav.menu': 'Menu',
-    'nav.recorrido': 'Journey',
+    'nav.recorrido': 'Experience',
     'nav.proyectos': 'Projects',
     'nav.charlas': 'Talks',
     'nav.cv': 'CV',
     'nav.sobreMi': 'About me',
     'nav.contacto': 'Contact',
 
-    'hero.etiqueta': 'Data & AI Specialist · Buenos Aires',
-    'hero.titulo': 'I build the platforms that take data and AI',
-    'hero.tituloAcento': 'to production.',
-    'hero.bajada':
-      'I design and lead data and artificial intelligence platforms: streaming, Kubernetes, MLOps and GenAI with observability, cost and evaluation from day one. Here I write about what I learned building them.',
+    'hero.etiqueta': 'Data & AI Specialist · Argentina',
+    'hero.titulo': 'I build data and AI platforms that give teams',
+    'hero.tituloAcento': 'independence.',
+    'hero.bajada': 'I’m Julieta, a former AWS Solutions Architect. I led a data platform for a group of 30+ companies. Today I work on AI at Tapi and build open-source tools for accessible waiting rooms.',
     'hero.verProyectos': 'See projects',
     'hero.verCharlas': 'See talks',
-    'hero.descargarCV': 'Download CV',
+    'hero.descargarCV': 'Choose a CV',
     'hero.torre': 'Tower of blocks with the areas I work in',
 
-    'recorrido.titulo': 'Journey',
+    'recorrido.titulo': 'Professional experience',
     'recorrido.intro': 'From full stack to data and AI platforms, from the most recent role to the first.',
     'recorrido.hoy': 'now',
 
@@ -66,16 +64,15 @@ export const ui = {
     'mapa.lista': 'View the map as a list',
     'mapa.desliza': 'Swipe to see the full map →',
 
-    'proyectos.titulo': 'Projects',
-    'proyectos.intro':
-      'What I built and how I decided. No company names or internal figures: the focus is on the decisions.',
+    'proyectos.titulo': 'Writing & research',
+    'proyectos.intro': 'Design decisions, experiments and lessons from building and operating data and AI platforms.',
     'proyectos.leer': 'Read the article',
     'proyectos.minutos': 'min read',
     'proyectos.verTodos': 'See all articles',
     'proyectos.vacio': 'The first articles will be here soon.',
 
-    'charlas.titulo': 'Talks',
-    'charlas.intro': 'Conferences, interviews and meetups where I shared what I have been building.',
+    'charlas.titulo': 'Featured speaking',
+    'charlas.intro': 'Two talks about the systems we design and the people who depend on them.',
     'charlas.destacadas': 'Featured',
     'charlas.mas': 'More talks and interviews',
     'charlas.ver': 'Watch video',
@@ -85,9 +82,11 @@ export const ui = {
 
     'cv.titulo': 'CV',
     'cv.perfil': 'Profile',
-    'cv.certificaciones': 'Certifications',
+    'cv.certificaciones': 'Certification history',
     'cv.temas': 'Topics',
-    'cv.descargar': 'Download PDF',
+    'cv.descargar': 'Platform engineering · PDF',
+    'charlas.invitar': 'Invite me to speak',
+    'cv.arquitectura': 'Solutions architecture · PDF',
 
     'fuera.titulo': 'Away from the keyboard',
     'fuera.favorito': 'Favorite sets',
@@ -98,7 +97,7 @@ export const ui = {
     'contacto.linkedin': 'Message me on LinkedIn',
     'contacto.email': 'Send me an email',
 
-    'articulo.volver': 'Back to projects',
+    'articulo.volver': 'Back to writing',
     'articulo.ficha': 'Project card',
     'articulo.rol': 'My role',
     'articulo.contexto': 'Context',
@@ -125,32 +124,30 @@ export const ui = {
   es: {
     'site.nombre': 'Julieta Ansola',
     'site.nombreCompleto': 'Julieta Ansola Berreaute',
-    'site.descripcion':
-      'Julieta Ansola Berreaute, Data and AI Specialist en Buenos Aires con más de 8 años en ingeniería de plataforma. Plataformas de datos e IA, datos en tiempo real, Kubernetes, MLOps, LLMOps y GenAI en producción sobre AWS.',
+    'site.descripcion': 'Julieta Ansola Berreaute diseña plataformas de datos e IA y herramientas accesibles de código abierto. Ex Solutions Architect en AWS y disertante en AWS re:Invent y TEDx.',
     'site.saltar': 'Saltar al contenido',
     'site.idioma': 'Idioma',
     'site.cambiarIdioma': 'Read in English',
 
     'nav.label': 'Principal',
     'nav.menu': 'Menú',
-    'nav.recorrido': 'Recorrido',
+    'nav.recorrido': 'Experiencia',
     'nav.proyectos': 'Proyectos',
     'nav.charlas': 'Charlas',
     'nav.cv': 'CV',
     'nav.sobreMi': 'Sobre mí',
     'nav.contacto': 'Contacto',
 
-    'hero.etiqueta': 'Data & AI Specialist · Buenos Aires',
-    'hero.titulo': 'Construyo las plataformas que llevan datos e IA',
-    'hero.tituloAcento': 'a producción.',
-    'hero.bajada':
-      'Diseño y lidero plataformas de datos e inteligencia artificial: streaming, Kubernetes, MLOps y GenAI con observabilidad, costos y evaluación desde el primer día. Acá escribo sobre lo que aprendí construyéndolas.',
+    'hero.etiqueta': 'Data & AI Specialist · Argentina',
+    'hero.titulo': 'Creo plataformas de datos e IA para que los equipos trabajen',
+    'hero.tituloAcento': 'con autonomía.',
+    'hero.bajada': 'Soy Julieta, ex Solutions Architect en AWS. Lideré una plataforma de datos para un grupo de más de 30 empresas. Hoy trabajo con IA en Tapi y creo herramientas de código abierto para salas de espera accesibles.',
     'hero.verProyectos': 'Ver proyectos',
     'hero.verCharlas': 'Ver charlas',
-    'hero.descargarCV': 'Descargar CV',
+    'hero.descargarCV': 'Elegir CV',
     'hero.torre': 'Torre de bloques con las áreas en las que trabajo',
 
-    'recorrido.titulo': 'Recorrido',
+    'recorrido.titulo': 'Experiencia profesional',
     'recorrido.intro': 'De full stack a plataformas de datos e IA, del más reciente al primero.',
     'recorrido.hoy': 'hoy',
 
@@ -161,16 +158,15 @@ export const ui = {
     'mapa.lista': 'Ver el mapa como lista',
     'mapa.desliza': 'Deslizá para ver el mapa completo →',
 
-    'proyectos.titulo': 'Proyectos',
-    'proyectos.intro':
-      'Lo que construí y cómo lo decidí. Sin nombres de empresas ni cifras internas: el foco está en las decisiones.',
+    'proyectos.titulo': 'Artículos e investigación',
+    'proyectos.intro': 'Decisiones de diseño, experimentos y aprendizajes al construir y operar plataformas de datos e IA.',
     'proyectos.leer': 'Leer el artículo',
     'proyectos.minutos': 'min de lectura',
     'proyectos.verTodos': 'Ver todos los artículos',
     'proyectos.vacio': 'Pronto vas a encontrar acá los primeros artículos.',
 
-    'charlas.titulo': 'Charlas',
-    'charlas.intro': 'Conferencias, entrevistas y meetups donde conté lo que vengo construyendo.',
+    'charlas.titulo': 'Charlas destacadas',
+    'charlas.intro': 'Dos charlas sobre los sistemas que diseñamos y las personas que dependen de ellos.',
     'charlas.destacadas': 'Destacadas',
     'charlas.mas': 'Más charlas y entrevistas',
     'charlas.ver': 'Ver video',
@@ -180,9 +176,11 @@ export const ui = {
 
     'cv.titulo': 'CV',
     'cv.perfil': 'Perfil',
-    'cv.certificaciones': 'Certificaciones',
+    'cv.certificaciones': 'Historial de certificaciones',
     'cv.temas': 'Temas',
-    'cv.descargar': 'Descargar PDF',
+    'cv.descargar': 'Ingeniería de plataformas · PDF',
+    'charlas.invitar': 'Invitame a dar una charla',
+    'cv.arquitectura': 'Arquitectura de soluciones · PDF',
 
     'fuera.titulo': 'Fuera del teclado',
     'fuera.favorito': 'Sets favoritos',
@@ -193,7 +191,7 @@ export const ui = {
     'contacto.linkedin': 'Escribime por LinkedIn',
     'contacto.email': 'Mandame un email',
 
-    'articulo.volver': 'Volver a proyectos',
+    'articulo.volver': 'Volver a artículos',
     'articulo.ficha': 'Ficha del proyecto',
     'articulo.rol': 'Mi rol',
     'articulo.contexto': 'Contexto',
