@@ -17,11 +17,11 @@ const enHome = Astro.url.pathname === home || Astro.url.pathname === home.replac
 const h = (ancla: string) => (enHome ? `#${ancla}` : `${home}#${ancla}`);
 
 const links = [
-  { href: h('recorrido'), label: t('nav.recorrido') },
   { href: h('proyectos'), label: t('nav.proyectos') },
   { href: h('charlas'), label: t('nav.charlas') },
+  { href: h('recorrido'), label: t('nav.recorrido') },
+  { href: h('articulos'), label: t('articulos.titulo') },
   { href: h('cv'), label: t('nav.cv') },
-  { href: h('sobre-mi'), label: t('nav.sobreMi') },
 ];
 ---
 
@@ -206,7 +206,7 @@ const links = [
     .header__movil { gap: 0.45rem; }
     .menu-btn { padding: 0.5rem 0.7rem; gap: 0.45rem; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 980px) {
     :global(.js) .menu-btn {
       display: inline-flex;
     }

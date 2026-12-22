@@ -3,11 +3,9 @@ import Boton from './Boton.astro';
 import Etiqueta from './Etiqueta.astro';
 import TorreBloques from './TorreBloques.astro';
 import { getIdioma, useTranslations } from '../i18n/ui';
-import { perfil } from '../data/perfil';
-import { url } from '../lib/url';
-import { cvDisponible, cvNombreArchivo } from '../lib/cv';
 
-const t = useTranslations(getIdioma(Astro.url));
+const lang = getIdioma(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -21,26 +19,45 @@ const t = useTranslations(getIdioma(Astro.url));
       <div class="hero__acciones">
         <Boton href="#proyectos" tamano="lg">{t('hero.verProyectos')}</Boton>
         <Boton href="#charlas" variante="contorno" tamano="lg">{t('hero.verCharlas')}</Boton>
-        {cvDisponible && <Boton href={url(perfil.cv)} variante="contorno" tamano="lg" download={cvNombreArchivo}>{t('hero.descargarCV')}</Boton>}
+        <Boton href="#cv" variante="contorno" tamano="lg">{t('hero.descargarCV')}</Boton>
       </div>
     </div>
     <div class="hero__torre">
       <TorreBloques />
     </div>
   </div>
+  <ul role="list" class="wrap highlights">
+    <li><strong>8+</strong>{lang === 'en' ? 'years in engineering' : 'años en ingeniería'}</li>
+    <li><strong>250+</strong>{lang === 'en' ? 'companies advised at AWS' : 'empresas asesoradas en AWS'}</li>
+    <li><a href="#charlas"><strong>AWS re:Invent</strong>{lang === 'en' ? 'Speaker · 2025' : 'Disertante · 2025'}</a></li>
+    <li><a href="#charlas"><strong>TEDx</strong>{lang === 'en' ? 'Speaker · Viedma' : 'Disertante · Viedma'}</a></li>
+  </ul>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+    padding-block: clamp(2rem, 5vw, 4rem) 2.25rem;
     border-bottom: var(--border);
     background:
       radial-gradient(circle at 1px 1px, var(--line) 1.2px, transparent 0) 0 0 / 24px 24px,
       var(--paper);
   }
+  .hero .highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 1.25rem;
+    padding-inline: var(--gutter);
+    margin: 2.5rem auto 0;
+    font-size: .96rem;
+  }
+  .highlights li { border-top: var(--border); padding-top: .75rem; }
+  .highlights strong { font: 700 clamp(1.2rem,2.2vw,1.65rem)/1.25 var(--font-title); display: block; }
+  .highlights a { text-decoration: none; }
+  .highlights a:hover strong { text-decoration: underline; }
+  @media (max-width: 760px) { .hero .highlights { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   .hero__grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
     gap: clamp(2.5rem, 2rem + 3vw, 5rem);
     align-items: center;
   }
@@ -50,9 +67,9 @@ const t = useTranslations(getIdioma(Astro.url));
     justify-items: start;
   }
   h1 {
-    font-size: var(--fs-h1);
+    font-size: clamp(2.2rem,1.45rem + 3vw,3.75rem);
     line-height: 1.02;
-    max-width: 16ch;
+    max-width: 19ch; overflow-wrap: anywhere;
   }
   .acento {
     color: var(--accent);
@@ -78,6 +95,7 @@ const t = useTranslations(getIdioma(Astro.url));
       justify-self: center;
     }
   }
+  @media (max-width: 540px) { .hero__torre { display: none; } }
   @media (max-width: 420px) {
     .hero__acciones { display: grid; width: 100%; }
     .hero__acciones :global(.boton) { width: 100%; }

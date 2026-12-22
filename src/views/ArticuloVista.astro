@@ -22,7 +22,7 @@ const { Content } = await render(articulo);
 const t = useTranslations(lang);
 const otro: Idioma = lang === 'en' ? 'es' : 'en';
 const slug = slugDe(articulo);
-const proyectos = url(`${rutas.home[lang]}#proyectos`);
+const proyectos = url(`${rutas.home[lang]}#articulos`);
 const alternativas = {
   [lang]: rutaArticulo(lang, slug),
   ...(traduccion ? { [otro]: rutaArticulo(otro, slugDe(traduccion)) } : {}),

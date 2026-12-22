@@ -91,3 +91,9 @@ Si más adelante usás dominio propio: cambiá `site` en `astro.config.mjs` (y e
 - Sin analytics ni cookies. Las fuentes se cargan desde Google Fonts.
 - Accesibilidad: contraste AA, foco visible, navegación por teclado, áreas táctiles de 44px, `prefers-reduced-motion` respetado.
 - Estilo "bloques": formas propias, sin ladrillos con tetones ni referencias visuales a marcas de juguetes.
+
+## Portada y CV
+
+La portada separa proyectos y artículos. Los casos se enlazan por la clave de traducción del artículo. Las dos charlas destacadas usan las miniaturas públicas de los videos, con el reproductor bajo demanda.
+
+El enlace anterior al PDF conserva el perfil de ingeniería de plataformas. El otro archivo es la versión de arquitectura de soluciones. Para actualizar las dos versiones, editá `scripts/resumes.py`, instalá ReportLab 4 en un entorno de Python y ejecutá `python3 scripts/resumes.py` en la raíz. Revisá los dos PDF y confirmá que las fechas coincidan con `src/data/recorrido.ts`.

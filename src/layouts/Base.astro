@@ -28,7 +28,7 @@ const {
   alternativas = {},
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${t('site.nombre')}` : `${t('site.nombreCompleto')} · Data & AI Specialist | Data Platforms, MLOps, Kubernetes, AWS`;
+const fullTitle = title ? `${title} · ${t('site.nombre')}` : `${t('site.nombreCompleto')} · Data & AI Platforms | Architecture, AWS & Accessibility`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(url(ogImage), Astro.site);
 const hreflangs = (Object.entries(alternativas) as [Idioma, string][]).map(([l, path]) => ({
@@ -43,7 +43,7 @@ const personaLd = {
   jobTitle: 'Data and AI Specialist',
   url: new URL(url(rutas.home[lang]), Astro.site).href,
   email: `mailto:${perfil.email}`,
-  sameAs: [perfil.linkedin],
+  sameAs: [perfil.linkedin, perfil.github],
   address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
   worksFor: { '@type': 'Organization', name: 'Tapi' },
   knowsAbout: ['Data platforms', 'Data engineering', 'Real-time data', 'Apache Kafka', 'Apache Spark', 'Kubernetes', 'MLOps', 'LLMOps', 'Generative AI', 'AWS', 'Terraform', 'Observability', 'FinOps'],

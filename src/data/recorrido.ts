@@ -23,14 +23,12 @@ export const recorrido: Rol[] = [
     actual: true,
     puntos: {
       en: [
-        'Back at Tapi to work in the data and AI innovation area.',
-        'Exploring Generative AI and agent use cases and taking them to production.',
-        'A reliable, governed data foundation so those initiatives can scale.',
+        'Develop generative AI and agent use cases with product teams.',
+        'Define how to evaluate quality, cost and reliability before and after release.',
       ],
       es: [
-        'Vuelvo a Tapi para trabajar en el área de datos e innovación con IA.',
-        'Exploración y llevada a producción de casos de uso con IA generativa y agentes.',
-        'Base de datos confiable y gobernada para que esas iniciativas escalen.',
+        'Desarrollo casos de IA generativa y agentes con equipos de producto.',
+        'Defino cómo medir calidad, costo y confiabilidad antes y después del despliegue.',
       ],
     },
   },
@@ -42,16 +40,12 @@ export const recorrido: Rol[] = [
     color: 'accent',
     puntos: {
       en: [
-        'Technical direction of the holding’s data and AI platform: architecture standards and roadmap.',
-        'Mentoring and design reviews.',
-        'Federated platform model across business units.',
-        'Reliability, cost and security of Kubernetes, streaming, MLOps and GenAI.',
+        'Led the data platform for a holding of 30+ companies, with shared standards and ownership by domain.',
+        'Guided design reviews and mentoring. At itti, helped reduce cloud infrastructure costs by about 45%.',
       ],
       es: [
-        'Dirección técnica de la plataforma de datos e IA del holding: estándares de arquitectura y roadmap.',
-        'Mentoría y revisiones de diseño.',
-        'Modelo de plataforma federada entre unidades de negocio.',
-        'Confiabilidad, costo y seguridad de Kubernetes, streaming, MLOps y GenAI.',
+        'Lideré la plataforma de un grupo de más de 30 empresas con estándares comunes y responsabilidad por dominio.',
+        'Coordiné revisiones de diseño y mentorías. En itti ayudé a reducir cerca del 45 % del costo de infraestructura cloud.',
       ],
     },
   },
@@ -63,20 +57,12 @@ export const recorrido: Rol[] = [
     color: 'red',
     puntos: {
       en: [
-        'Cloud architect of the data platform for high-volume financial workloads.',
-        'Batch and real-time pipelines (Kafka, Kinesis, Spark).',
-        'Kubernetes-based platforms for MLOps and GenAI.',
-        'Observability with latency, tokens and cost per feature.',
-        'Automated evaluation tied to deployment.',
-        'Self-service environments.',
+        'Built a self-service platform with Terraform and GitOps that cut infrastructure requests from days to minutes.',
+        'Operated financial data pipelines with Kafka, Kinesis and Spark, and ML workloads on Kubernetes.',
       ],
       es: [
-        'Arquitecta cloud de la plataforma de datos para cargas financieras de gran volumen.',
-        'Pipelines batch y en tiempo real (Kafka, Kinesis, Spark).',
-        'Plataformas sobre Kubernetes para MLOps y GenAI.',
-        'Observabilidad con latencia, tokens y costo por funcionalidad.',
-        'Evaluación automática atada al despliegue.',
-        'Entornos de autoservicio.',
+        'Creé una plataforma con Terraform y GitOps que redujo las solicitudes de infraestructura de días a minutos.',
+        'Operé pipelines financieros con Kafka, Kinesis y Spark, y cargas de ML en Kubernetes.',
       ],
     },
   },
@@ -88,16 +74,12 @@ export const recorrido: Rol[] = [
     color: 'green',
     puntos: {
       en: [
-        'Technical advisor to 250+ SMB accounts in Argentina, Uruguay and Paraguay.',
-        'Architectures for data lakes, streaming, analytics and ML.',
-        'Golden paths for Kubernetes and DevOps.',
-        'Monitoring, cost and LLM benchmarking.',
+        'Advised 250+ businesses in Argentina, Uruguay and Paraguay on analytics, machine learning and cloud infrastructure.',
+        'Designed reusable Kubernetes deployment patterns and cost monitoring.',
       ],
       es: [
-        'Asesora técnica de más de 250 cuentas pyme en Argentina, Uruguay y Paraguay.',
-        'Arquitecturas de data lakes, streaming, analítica y ML.',
-        'Golden paths para Kubernetes y DevOps.',
-        'Monitoreo, costos y comparación de LLMs.',
+        'Asesoré a más de 250 empresas de Argentina, Uruguay y Paraguay sobre analítica, aprendizaje automático e infraestructura cloud.',
+        'Diseñé patrones reutilizables para desplegar en Kubernetes y monitorear costos.',
       ],
     },
   },
@@ -109,12 +91,10 @@ export const recorrido: Rol[] = [
     color: 'ink',
     puntos: {
       en: [
-        'CI/CD and infrastructure as code for cloud-native systems on Kubernetes.',
-        'More reliable deployments through automation and standardized monitoring.',
+        'Automated Kubernetes releases with CI/CD and standardized monitoring and alerting.',
       ],
       es: [
-        'CI/CD e infraestructura como código para sistemas cloud-native sobre Kubernetes.',
-        'Despliegues más confiables con automatización y monitoreo estandarizado.',
+        'Automaticé despliegues en Kubernetes con CI/CD y estandaricé el monitoreo y las alertas.',
       ],
     },
   },
@@ -126,12 +106,10 @@ export const recorrido: Rol[] = [
     color: 'signal',
     puntos: {
       en: [
-        'Web applications in React, Node.js, Python and PHP.',
-        'Early DevOps initiatives and cloud migration.',
+        'Built web applications and helped move services to the cloud.',
       ],
       es: [
-        'Aplicaciones web en React, Node.js, Python y PHP.',
-        'Primeras iniciativas de DevOps y migración a la nube.',
+        'Desarrollé aplicaciones web y participé en la migración de servicios a la nube.',
       ],
     },
   },

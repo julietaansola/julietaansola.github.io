@@ -1,53 +1,99 @@
 ---
-interface Props {
-  n: number;
-}
-const { n } = Astro.props;
 import NumeroSeccion from './NumeroSeccion.astro';
-import TarjetaArticulo from './TarjetaArticulo.astro';
-import Boton from './Boton.astro';
-import { getArticulos } from '../lib/articulos';
-import { getIdioma, useTranslations, rutas } from '../i18n/ui';
+import Tarjeta from './Tarjeta.astro';
+import Etiqueta from './Etiqueta.astro';
+import { getIdioma, rutaArticulo, tx } from '../i18n/ui';
+import { getArticulos, slugDe } from '../lib/articulos';
+import { perfil } from '../data/perfil';
 import { url } from '../lib/url';
 
+interface Props { n: number }
+const { n } = Astro.props;
 const lang = getIdioma(Astro.url);
-const t = useTranslations(lang);
-const articulos = await getArticulos(lang);
+const copy = (en: string, es: string) => tx({ en, es }, lang);
+const posts = await getArticulos(lang);
+const article = (key: string) => {
+  const post = posts.find((a) => a.data.key === key);
+  if (!post) throw new Error(`Missing case study: ${key} (${lang})`);
+  return url(rutaArticulo(lang, slugDe(post)));
+};
+const source = 'https://github.com/julietaansola/Te-llaman';
+const cases = [
+  {
+    name: 'Te llaman',
+    category: copy('Accessibility · Open source', 'Accesibilidad · Código abierto'),
+    problem: copy('How can someone follow a queue when the only announcement comes over a loudspeaker?', '¿Cómo seguís tu turno si la sala solo llama por altavoz?'),
+    work: copy('I built a QR queue with visual alerts and a way to confirm each call. A separate prototype explores on-device speech recognition.', 'Desarrollé un turnero con QR, avisos visuales y confirmación. En otra demo investigo el reconocimiento de voz en el dispositivo.'),
+    links: [{ label: copy('Try the demo', 'Probar la demo'), href: 'https://julietaansola.github.io/Te-llaman/' }, { label: 'GitHub', href: source }],
+    color: 'signal',
+  },
+  {
+    name: copy('A shared data platform', 'Una plataforma federada'),
+    category: copy('Architecture · 30+ companies', 'Arquitectura · 30+ empresas'),
+    problem: copy('Data teams waited days for infrastructure because every request needed a ticket.', 'Los equipos de datos esperaban días para conseguir infraestructura por ticket.'),
+    work: copy('I designed self-service forms from Terraform modules. A pull request kept each change reviewable and cut request time to minutes.', 'Diseñé formularios de autoservicio a partir de módulos de Terraform. Cada cambio se revisa en un PR y las solicitudes pasaron de días a minutos.'),
+    links: [{ label: copy('Read the case study', 'Leer el caso'), href: article('internal-developer-platform-datos-ia') }, { label: 'AWS re:Invent', href: '#charlas' }],
+    color: 'accent',
+  },
+  {
+    name: 'Juntu',
+    category: copy('Care coordination · In development', 'Cuidados · En desarrollo'),
+    problem: copy('When several people care for a relative, a message can get lost between shifts.', 'Cuando varias personas cuidan a un familiar, una novedad se puede perder en el cambio de turno.'),
+    work: copy('I’m designing a shared schedule and activity log. Each task has an owner, so the next caregiver can see what still needs attention.', 'Estoy diseñando una agenda y un registro compartidos. Cada tarea tiene responsable para que quien sigue sepa qué queda pendiente.'),
+    links: [{ label: copy('Ask me about Juntu', 'Consultarme por Juntu'), href: `mailto:${perfil.email}?subject=Juntu` }],
+    color: 'green',
+  },
+] as const;
 ---
-
-<section id="proyectos" class="section proyectos" aria-labelledby="proyectos-titulo">
+<section id="proyectos" class="section" aria-labelledby="trabajos-titulo">
   <div class="wrap">
     <div class="section-head">
       <NumeroSeccion n={n} />
-      <h2 id="proyectos-titulo">{t('proyectos.titulo')}</h2>
+      <h2 id="trabajos-titulo">{copy('Selected work', 'Proyectos destacados')}</h2>
     </div>
-    <p class="section-intro">{t('proyectos.intro')}</p>
-
-    {articulos.length > 0 ? (
-      <ul role="list" class="grilla">
-        {articulos.map((a) => <TarjetaArticulo articulo={a} />)}
-      </ul>
-    ) : (
-      <p>{t('proyectos.vacio')}</p>
-    )}
-
-    <div class="mas">
-      <Boton href={url(rutas.articulos[lang])} variante="contorno">{t('proyectos.verTodos')} →</Boton>
+    <ul class="cases" role="list">
+      {cases.map((item) => (
+        <Tarjeta as="li" color={item.color}>
+          <Etiqueta as="p">{item.category}</Etiqueta>
+          <h3>{item.name}</h3>
+          <p class="problem">{item.problem}</p>
+          <p>{item.work}</p>
+          <div class="links">{item.links.map(({ href, label }) => <a href={href}>{label} ↗</a>)}</div>
+        </Tarjeta>
+      ))}
+    </ul>
+    <aside id="investigacion" aria-labelledby="research">
+      <h3 id="research">{copy('Independent research & open source', 'Investigación independiente y código abierto')}</h3>
+      <div>
+        <p>{copy('When does a spoken number really mean a call? I’m testing false alarms and missed calls in Spanish with Te llaman. The synthetic benchmark measures the detector and matching rules. Testing speech recognition in real rooms is a separate step.', '¿Cuándo un número hablado es realmente un llamado? En Te llaman estudio falsas alarmas y omisiones en español. El ensayo sintético mide el detector y las reglas de coincidencia. Evaluar la transcripción en salas reales es otro paso.')}</p>
+        <div class="links">
+          <a href={source + '/blob/main/docs/benchmark-salas.md'}>{copy('Benchmark and limitations', 'Pruebas y limitaciones')} ↗</a>
+          <a href={source + '/blob/main/CONTRIBUTING.md'}>{copy('Contribute', 'Cómo colaborar')} ↗</a>
+        </div>
+      </div>
+    </aside>
+    <div class="evaluation">
+      <h3>{copy('LLM evaluation framework', 'Evaluación de modelos de lenguaje')}</h3>
+      <p>{copy('A prompt change can pass a review and still give a wrong answer. I designed release checks with domain examples, a model judge and human review to catch those failures.', 'Un cambio de prompt puede superar una revisión y dar respuestas incorrectas. Diseñé pruebas con ejemplos del dominio, un modelo evaluador y revisión humana antes de cada despliegue.')}</p>
+      <a href={article('evaluar-antes-de-desplegar-llms')}>{copy('Explore the evaluation process', 'Ver el proceso de evaluación')} →</a>
     </div>
   </div>
 </section>
 
 <style>
-  .proyectos {
-    background: var(--tint);
-    border-block: var(--border);
-  }
-  .grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 2rem;
-  }
-  .mas {
-    margin-top: 3rem;
+  .cases { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 308px),1fr)); gap: 1.75rem; }
+  h3 { font-size: var(--fs-h3); overflow-wrap: anywhere; }
+  .problem { font-weight: 700; }
+  p { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.2rem; margin-top: auto; }
+  a { font-weight: 700; color: var(--accent); text-underline-offset: .2em; display: inline-flex; align-items: center; min-height: var(--tap); }
+  aside, .evaluation { display: grid; align-items: start; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 1rem 3rem; padding: 2rem 0; border-top: var(--border); }
+  aside { margin-top: 3.5rem; }
+  aside .links { margin-top: .65rem; }
+  .evaluation { padding-bottom: 0; }
+  .evaluation a { grid-column: 2; justify-self: start; }
+  @media(max-width: 760px) {
+    aside, .evaluation { grid-template-columns: 1fr; }
+    .evaluation a { grid-column: auto; }
   }
 </style>
